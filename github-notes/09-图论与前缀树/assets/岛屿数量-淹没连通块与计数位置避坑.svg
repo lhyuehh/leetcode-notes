@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card-err { fill: #fff1f2; stroke: #fda4af; stroke-width: 1.5; rx: 12; }
+      .card-ok { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.5; rx: 12; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 13px; fill: #475569; }
+      .h-err { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #be123c; }
+      .h-ok { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #15803d; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; fill: #334155; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #1e293b; }
+      .cell-land-err { fill: #fecdd3; stroke: #e11d48; stroke-width: 1.5; rx: 6; }
+      .cell-land-ok { fill: #bbf7d0; stroke: #16a34a; stroke-width: 1.5; rx: 6; }
+      .cell-water { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 1; rx: 6; }
+      .cell-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .badge-err { fill: #e11d48; font-family: -apple-system, sans-serif; font-size: 11px; font-weight: 700; text-anchor: middle; }
+      .badge-ok { fill: #15803d; font-family: -apple-system, sans-serif; font-size: 11px; font-weight: 700; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="880" height="390"/>
+  <text class="title" x="30" y="34">200. 岛屿数量：为什么 ans += 1 不能放在 dfs 里面？</text>
+  <text class="subtitle" x="30" y="56">核心分工：外层循环负责“发现新岛并计数”，dfs(i, j) 只负责“把同一座岛的所有 '1' 全部标成 visited（淹没）”</text>
+
+  <!-- Left Card: Wrong -->
+  <rect class="card-err" x="30" y="76" width="395" height="290" rx="12"/>
+  <text class="h-err" x="50" y="104">❌ 错位写法：ans += 1 写在 dfs 内部</text>
+
+  <!-- 3x4 Grid Left -->
+  <g transform="translate(55, 122)">
+    <!-- Row 0 -->
+    <rect class="cell-land-err" x="0" y="0" width="44" height="44"/><text class="cell-num" x="22" y="22">1</text>
+    <rect class="cell-land-err" x="50" y="0" width="44" height="44"/><text class="cell-num" x="72" y="22">1</text>
+    <rect class="cell-water" x="100" y="0" width="44" height="44"/><text class="cell-num" x="122" y="22">0</text>
+    <rect class="cell-water" x="150" y="0" width="44" height="44"/><text class="cell-num" x="172" y="22">0</text>
+    <!-- Row 1 -->
+    <rect class="cell-land-err" x="0" y="50" width="44" height="44"/><text class="cell-num" x="22" y="72">1</text>
+    <rect class="cell-water" x="50" y="50" width="44" height="44"/><text class="cell-num" x="72" y="72">0</text>
+    <rect class="cell-water" x="100" y="50" width="44" height="44"/><text class="cell-num" x="122" y="72">0</text>
+    <rect class="cell-land-err" x="150" y="50" width="44" height="44"/><text class="cell-num" x="172" y="72">1</text>
+
+    <!-- +1 badges on every land cell -->
+    <text class="badge-err" x="22" y="38">+1</text>
+    <text class="badge-err" x="72" y="38">+1</text>
+    <text class="badge-err" x="22" y="88">+1</text>
+    <text class="badge-err" x="172" y="88">+1</text>
+  </g>
+
+  <text class="txt" x="275" y="148" font-weight="700">实际效果：</text>
+  <text class="txt" x="275" y="170">每走进一个 '1' 格子</text>
+  <text class="txt" x="275" y="190">都执行一次 ans += 1</text>
+  <text class="txt" x="275" y="214" fill="#be123c" font-weight="700">结果 = 4（陆地面积）</text>
+
+  <rect x="48" y="236" width="358" height="114" rx="8" fill="#ffffff" stroke="#fecdd3"/>
+  <text class="code" x="60" y="258">def dfs(i, j):</text>
+  <text class="code" x="60" y="276">    ...</text>
+  <text class="code" x="60" y="294">    visited[i][j] = True</text>
+  <text class="code" x="60" y="312">    dfs(...) # 四方向</text>
+  <text class="code" x="60" y="330" fill="#be123c" font-weight="700">    ans += 1  # ❌ 每个格子都加了 1</text>
+
+  <!-- Right Card: Correct -->
+  <rect class="card-ok" x="455" y="76" width="395" height="290" rx="12"/>
+  <text class="h-ok" x="475" y="104">✅ 正确写法：外层发现新岛时 ans += 1</text>
+
+  <!-- 3x4 Grid Right -->
+  <g transform="translate(480, 122)">
+    <!-- Row 0 -->
+    <rect class="cell-land-ok" x="0" y="0" width="44" height="44"/><text class="cell-num" x="22" y="22">1</text>
+    <rect class="cell-land-ok" x="50" y="0" width="44" height="44"/><text class="cell-num" x="72" y="22">1</text>
+    <rect class="cell-water" x="100" y="0" width="44" height="44"/><text class="cell-num" x="122" y="22">0</text>
+    <rect class="cell-water" x="150" y="0" width="44" height="44"/><text class="cell-num" x="172" y="22">0</text>
+    <!-- Row 1 -->
+    <rect class="cell-land-ok" x="0" y="50" width="44" height="44"/><text class="cell-num" x="22" y="72">1</text>
+    <rect class="cell-water" x="50" y="50" width="44" height="44"/><text class="cell-num" x="72" y="72">0</text>
+    <rect class="cell-water" x="100" y="50" width="44" height="44"/><text class="cell-num" x="122" y="72">0</text>
+    <rect class="cell-land-ok" x="150" y="50" width="44" height="44"/><text class="cell-num" x="172" y="72">1</text>
+
+    <!-- Only root of each component gets +1 -->
+    <text class="badge-ok" x="22" y="38">岛#1</text>
+    <text class="badge-ok" x="72" y="38">淹</text>
+    <text class="badge-ok" x="22" y="88">淹</text>
+    <text class="badge-ok" x="172" y="88">岛#2</text>
+  </g>
+
+  <text class="txt" x="700" y="148" font-weight="700">正确效果：</text>
+  <text class="txt" x="700" y="170">外层遇到未访问 '1'：</text>
+  <text class="txt" x="700" y="190">ans += 1 并淹掉整座岛</text>
+  <text class="txt" x="700" y="214" fill="#15803d" font-weight="700">结果 = 2（岛屿个数）</text>
+
+  <rect x="473" y="236" width="358" height="114" rx="8" fill="#ffffff" stroke="#bbf7d0"/>
+  <text class="code" x="485" y="258">for i in range(m):</text>
+  <text class="code" x="485" y="276">  for j in range(n):</text>
+  <text class="code" x="485" y="294" fill="#15803d" font-weight="700">    if grid[i][j]=='1' and not visited[i][j]:</text>
+  <text class="code" x="485" y="312" fill="#15803d" font-weight="700">      ans += 1   # ✅ 找到新岛计数 +1</text>
+  <text class="code" x="485" y="330">      dfs(i, j)  # 把整座岛标成 visited</text>
+</svg>
