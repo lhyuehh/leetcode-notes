@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="920" height="440" fill="#FAFAFC" rx="12"/>
+  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1E293B">为什么通用全排序是 O(M log M)？（归并分治树 M = 8）</text>
+
+  <!-- 第 0 层 -->
+  <rect x="330" y="56" width="260" height="38" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="460" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">[ 1, 2, 3, 5, 6, 7, 8, 9 ]（完整 8 个）</text>
+  <text x="40" y="80" font-size="12.5" font-weight="bold" fill="#1D4ED8">第 0 层：1 组 × 8 个 = 8 次</text>
+
+  <!-- 第 1 层 -->
+  <line x1="410" y1="94" x2="310" y2="128" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="510" y1="94" x2="610" y2="128" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="210" y="128" width="200" height="36" rx="8" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="310" y="151" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5B21B6">[ 1, 5, 7, 9 ]（4 个）</text>
+  <rect x="510" y="128" width="200" height="36" rx="8" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="610" y="151" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5B21B6">[ 2, 3, 6, 8 ]（4 个）</text>
+  <text x="40" y="151" font-size="12.5" font-weight="bold" fill="#6D28D9">第 1 层：2 组 × 4 个 = 8 次</text>
+
+  <!-- 第 2 层 -->
+  <line x1="270" y1="164" x2="225" y2="198" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="350" y1="164" x2="395" y2="198" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="570" y1="164" x2="525" y2="198" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="650" y1="164" x2="695" y2="198" stroke="#94A3B8" stroke-width="1.5"/>
+
+  <rect x="175" y="198" width="100" height="34" rx="7" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="225" y="220" text-anchor="middle" font-size="12" fill="#0F766E">[ 1, 5 ]</text>
+  <rect x="345" y="198" width="100" height="34" rx="7" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="395" y="220" text-anchor="middle" font-size="12" fill="#0F766E">[ 7, 9 ]</text>
+  <rect x="475" y="198" width="100" height="34" rx="7" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="525" y="220" text-anchor="middle" font-size="12" fill="#0F766E">[ 2, 3 ]</text>
+  <rect x="645" y="198" width="100" height="34" rx="7" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="695" y="220" text-anchor="middle" font-size="12" fill="#0F766E">[ 6, 8 ]</text>
+  <text x="40" y="220" font-size="12.5" font-weight="bold" fill="#0F766E">第 2 层：4 组 × 2 个 = 8 次</text>
+
+  <!-- 右侧层数括号 -->
+  <path d="M 768 62 L 784 62 L 784 228 L 768 228" fill="none" stroke="#475569" stroke-width="2"/>
+  <text x="795" y="138" font-size="13" font-weight="bold" fill="#334155">共 log₂M = 3 层</text>
+  <text x="795" y="158" font-size="12" fill="#64748B">(每次对半切)</text>
+
+  <!-- 核心疑问解答区 -->
+  <rect x="36" y="258" width="416" height="104" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="54" y="282" font-size="13.5" font-weight="bold" fill="#B45309">疑问 1：越往上组数越少，为什么扫描次数还是 M？</text>
+  <text x="54" y="306" font-size="12" fill="#78350F">• 组数确实在变少（4组 → 2组 → 1组）</text>
+  <text x="54" y="326" font-size="12" fill="#78350F">• 但每组长度在成倍变长（2个 → 4个 → 8个）</text>
+  <text x="54" y="346" font-size="12" font-weight="bold" fill="#B45309">→ 组数 × 每组长度 = 每一层元素总数永远是 M！</text>
+
+  <rect x="468" y="258" width="416" height="104" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="486" y="282" font-size="13.5" font-weight="bold" fill="#B91C1C">疑问 2：组内已有序，为什么不能直接拼起来？</text>
+  <text x="486" y="306" font-size="12" fill="#7F1D1D">• [1, 5, 7, 9] 和 [2, 3, 6, 8] 大小互相穿插交错！</text>
+  <text x="486" y="326" font-size="12" fill="#7F1D1D">• 直接拼接变成 [1,5,7,9, 2,3,6,8] 还是乱的</text>
+  <text x="486" y="346" font-size="12" font-weight="bold" fill="#B91C1C">→ 必须双指针逐个挑（同 LC 21 合并两个有序链表）</text>
+
+  <!-- 底部总结 -->
+  <rect x="36" y="378" width="848" height="44" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="460" y="405" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E40AF">总复杂度 = 层数 (log₂M) × 每层扫描次数 (M) = O(M log M)  |  这也是所有基于“两两比较”排序的理论极限</text>
+</svg>

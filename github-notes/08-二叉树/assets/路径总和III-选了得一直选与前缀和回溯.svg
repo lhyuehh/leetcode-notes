@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" width="940" height="460">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 17.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .panel-left { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.6; rx: 12; }
+      .panel-right { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.6; rx: 12; }
+      .h-coral { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #c2410c; }
+      .h-teal { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #0f766e; }
+      .box-w { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+      .bad { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+      .ok { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f766e; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", ui-monospace, monospace; font-size: 12.1px; fill: #334155; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="460"/>
+  <text class="title" x="470" y="34">437. 路径总和 III：从“选了得一直选（O(n²)）”到“树上前缀和 + 回溯（O(n)）”</text>
+
+  <!-- Left Panel: DFS Pitfalls & Fix -->
+  <rect class="panel-left" x="18" y="54" width="442" height="388"/>
+  <text class="h-coral" x="38" y="84">思路一：纯 DFS（为什么不能写“选或不选”？）</text>
+
+  <rect class="box-w" x="36" y="100" width="406" height="156"/>
+  <text class="bad" x="52" y="124">❌ 最初 3 个致命错：</text>
+  <text class="txt" x="52" y="148">1. 选了爷爷又跳过爸爸（dfs(left, target)）→ 路径断开不连续！</text>
+  <text class="txt" x="52" y="172">2. 在 node is None 时返回 1 → 每个叶子有左右两个 None，</text>
+  <text class="txt" x="52" y="192">   同一条路径会翻倍算 2 次，且 target=0 时空路径也算 1！</text>
+  <text class="txt" x="52" y="216">3. 应该在非空节点处判断 node.val == target（且命中后不 return，</text>
+  <text class="txt" x="52" y="236">   因为下面可能还有正负抵消凑出 0 的更长路径）</text>
+
+  <rect class="box-w" x="36" y="270" width="406" height="154"/>
+  <text class="ok" x="52" y="294">✅ 正确改法：把“找起点”和“选了得一直选”拆成两层</text>
+  <text class="code" x="52" y="320">count_from(node, target):   # 一旦开始，绝不跳过！</text>
+  <text class="code" x="52" y="342">    hit = 1 if node.val == target else 0</text>
+  <text class="code" x="52" y="364">    return hit + count_from(left, target - val) + ...</text>
+  <text class="code" x="52" y="390">pathSum(root, targetSum):   # 枚举谁当起点</text>
+  <text class="code" x="52" y="410">    return count_from(root) + pathSum(left) + pathSum(right)</text>
+
+  <!-- Right Panel: Prefix Sum + Hash + Backtrack -->
+  <rect class="panel-right" x="480" y="54" width="442" height="388"/>
+  <text class="h-teal" x="500" y="84">思路二（O(n) 最优）：树上前缀和 + 哈希 + 回溯</text>
+
+  <rect class="box-w" x="498" y="100" width="406" height="114"/>
+  <text class="ok" x="514" y="124">🔗 串联 560（和为 K 的子数组）+ 78（恢复现场）</text>
+  <text class="txt" x="514" y="148">• 从根到当前节点是一条一维数组，累计前缀和 s += node.val</text>
+  <text class="txt" x="514" y="170">• cnt[0] = 1（防漏掉从根节点出发的合法路径）</text>
+  <text class="txt" x="514" y="192">• 先查 ans += cnt[s - targetSum]，再存 cnt[s] += 1</text>
+
+  <rect class="box-w" x="498" y="228" width="406" height="196"/>
+  <text class="code" x="514" y="254">def dfs(node, s):</text>
+  <text class="code" x="514" y="276">    if node is None: return</text>
+  <text class="code" x="514" y="298">    s += node.val</text>
+  <text class="code" x="514" y="320">    ans += cnt[s - targetSum]   # ① 先查（防 targetSum=0 自匹配）</text>
+  <text class="code" x="514" y="342">    cnt[s] += 1                 # ② 入账</text>
+  <text class="code" x="514" y="364">    dfs(node.left, s); dfs(node.right, s)</text>
+  <text class="code" x="514" y="386">    cnt[s] -= 1                 # ③ 离开子树回溯 -1！</text>
+  <text class="ok" x="514" y="410">铁律：离开子树不减 1，左子树前缀和会串台污染右子树（同 236）！</text>
+</svg>

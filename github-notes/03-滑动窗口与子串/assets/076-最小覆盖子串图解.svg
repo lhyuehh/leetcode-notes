@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430">
+  <rect width="960" height="430" fill="#ffffff"/>
+  <style>
+    .title { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 20px; font-weight: 600; fill: #111827; }
+    .h2b { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 16px; font-weight: 600; fill: #1e3a8a; }
+    .h2r { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 16px; font-weight: 600; fill: #b91c1c; }
+    .label { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14px; fill: #1f2937; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; fill: #1e40af; }
+    .muted { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 13px; fill: #6b7280; }
+  </style>
+
+  <text x="480" y="36" text-anchor="middle" class="title">076. 最小覆盖子串：好了就挤（求最短滑窗模板）</text>
+
+  <!-- Top: 业务联系与窗口示意 -->
+  <rect x="34" y="58" width="892" height="92" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="58" y="88" class="h2b">业务映射（生服搜索 Query Span）：找出涵盖目标词/字符的最短连续片段</text>
+  <text x="58" y="114" class="mono">s = "A D O B E C O D E B A N C",   t = "A B C"   →   最短合法窗口: "B A N C" (长度 4)</text>
+  <text x="58" y="138" class="muted">核心节奏：right 吃进字符；一旦 sdict &gt;= tdict（已涵盖），就在 while 里面边记录最短、边右移 left 挤掉多余字符！</text>
+
+  <!-- Bottom Left: 3步思路 -->
+  <rect x="34" y="170" width="430" height="232" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="249" y="202" text-anchor="middle" class="h2b" fill="#065f46">下次遇到怎么想（3 步）</text>
+  <text x="58" y="238" class="label">1. 为什么用滑窗而非前缀字典？</text>
+  <text x="74" y="260" class="muted">字符次数全非负，右扩必更易覆盖 → 有单调性，O(n)</text>
+  <text x="58" y="294" class="label">2. 怎么判合法？</text>
+  <text x="74" y="316" class="mono">while sdict &gt;= tdict:  (词表大时用 less == 0)</text>
+  <text x="58" y="350" class="label">3. 在哪更新最短答案？</text>
+  <text x="74" y="372" class="mono">求最短 → 在 while 里面更新，再 left += 1</text>
+
+  <!-- Bottom Right: 3个坑 -->
+  <rect x="492" y="170" width="434" height="232" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="709" y="202" text-anchor="middle" class="h2r">我容易犯的 3 个错</text>
+  <text x="516" y="238" class="label">1. 写成 sdict == tdict（严格相等）</text>
+  <text x="532" y="260" class="muted">窗口允许字符多出来（如 AABEC），必须用 &gt;= 涵盖！</text>
+  <text x="516" y="294" class="label">2. 写成 if 而不是 while</text>
+  <text x="532" y="316" class="muted">if 只缩 1 步会留下多余前缀，必须用 while 挤干净</text>
+  <text x="516" y="350" class="label">3. 求最短写成 &gt; len(minstring)</text>
+  <text x="532" y="372" class="muted">符号反了变成求最长！必须用 &lt;（且判空或设无穷大）</text>
+</svg>

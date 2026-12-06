@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 17.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .panel-bad { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.6; rx: 12; }
+      .panel-good { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.6; rx: 12; }
+      .h-bad { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #b91c1c; }
+      .h-good { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #0f766e; }
+      .node { fill: #ffffff; stroke: #0f172a; stroke-width: 2; }
+      .node-bad { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.2; }
+      .node-txt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .edge { stroke: #64748b; stroke-width: 2; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", ui-monospace, monospace; font-size: 12.2px; fill: #334155; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.2px; font-weight: 600; fill: #0f172a; }
+      .warn { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.2px; font-weight: 700; fill: #b91c1c; }
+      .ok { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.2px; font-weight: 700; fill: #0f766e; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="920" height="440"/>
+  <text class="title" x="460" y="34">98. 验证二叉搜索树：戒掉“提前偷看左右孩子”，递归只管当前节点 node 自己</text>
+
+  <!-- Left Panel: Peeking ahead -->
+  <rect class="panel-bad" x="18" y="54" width="432" height="368"/>
+  <text class="h-bad" x="38" y="84">❌ 易错习惯：站在父节点“提前偷看”孩子</text>
+
+  <!-- Counterexample tree [5,4,6,null,null,3,7] -->
+  <line class="edge" x1="210" y1="126" x2="140" y2="178"/>
+  <line class="edge" x1="210" y1="126" x2="280" y2="178"/>
+  <line class="edge" x1="280" y1="178" x2="236" y2="234"/>
+  <line class="edge" x1="280" y1="178" x2="324" y2="234"/>
+
+  <circle class="node" cx="210" cy="126" r="18"/>
+  <text class="node-txt" x="210" y="126">5</text>
+  <circle class="node" cx="140" cy="178" r="18"/>
+  <text class="node-txt" x="140" y="178">4</text>
+  <circle class="node" cx="280" cy="178" r="18"/>
+  <text class="node-txt" x="280" y="178">6</text>
+  <circle class="node-bad" cx="236" cy="234" r="18"/>
+  <text class="node-txt" x="236" y="234">3</text>
+  <circle class="node" cx="324" cy="234" r="18"/>
+  <text class="node-txt" x="324" y="234">7</text>
+
+  <text class="warn" x="38" y="278">1. 入口错传 (root.val, root.val) → 上下界直接锁死</text>
+  <text class="txt" x="38" y="302">2. 在父节点偷看 left/right 写出 4 个判空分支，且只查单边：</text>
+  <text class="txt" x="38" y="324">   • left 只查 &gt;= maxnum，漏查 &lt;= minnum（3 &lt; 6 但 3 ≤ 5！）</text>
+  <text class="txt" x="38" y="346">   • right 只查 &lt;= minnum，漏查 &gt;= maxnum</text>
+  <text class="warn" x="38" y="376">根因：不信任下一层，在当前层替孩子操心！</text>
+  <text class="txt" x="38" y="398">（同源旧习惯：102 入队记孩子值、17 在 n-1 提前停）</text>
+
+  <!-- Right Panel: Trust next layer -->
+  <rect class="panel-good" x="470" y="54" width="432" height="368"/>
+  <text class="h-good" x="490" y="84">✅ 正确铁律：只管当前节点 node 自己（6 行）</text>
+
+  <text class="code" x="490" y="124">def dfs(node, low, high):</text>
+  <text class="code" x="490" y="150">    if node is None:              # ① 空节点交给第一行</text>
+  <text class="code" x="490" y="172">        return True</text>
+  <text class="code" x="490" y="198">    if not (low &lt; node.val &lt; high):  # ② 只查我自己！</text>
+  <text class="code" x="490" y="220">        return False</text>
+  <text class="code" x="490" y="246">    return (dfs(node.left, low, node.val) and</text>
+  <text class="code" x="490" y="268">            dfs(node.right, node.val, high))</text>
+  <text class="code" x="490" y="298">return dfs(root, -math.inf, math.inf)</text>
+
+  <text class="ok" x="490" y="338">• 往左走：上界收紧成 node.val → (low, node.val)</text>
+  <text class="ok" x="490" y="362">• 往右走：下界收紧成 node.val → (node.val, high)</text>
+  <text class="txt" x="490" y="392">• 节点 3 自己进到 dfs(3, 5, 6) 时自然被判 False！</text>
+</svg>

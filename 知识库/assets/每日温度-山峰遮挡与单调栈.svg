@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3c4043" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1a73e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- White card background -->
+  <rect x="0" y="0" width="820" height="380" rx="16" fill="#ffffff" stroke="#dadce0" stroke-width="1"/>
+
+  <!-- Left Panel: Mountain Peak Diagram -->
+  <text x="36" y="38" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#202124">反向遍历直觉：山峰遮挡模型（从右往左看）</text>
+  <text x="36" y="60" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5f6368">只往右上方看，不往下看：当前高度 5 出现后，右侧更矮的 2 和 3 被永久挡住</text>
+
+  <!-- Axes -->
+  <line x1="60" y1="295" x2="500" y2="295" stroke="#3c4043" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <line x1="60" y1="295" x2="60" y2="85" stroke="#3c4043" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <text x="510" y="299" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#3c4043">i</text>
+  <text x="48" y="78" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#3c4043">t[i]</text>
+
+  <!-- Blocked zone shading behind 5 (indices 5 and 6: values 2 and 3) -->
+  <polygon points="300,145 355,245 410,210 410,295 300,295" fill="#fce8e6" fill-opacity="0.55"/>
+
+  <!-- Mountain polyline: [1, 4, 3, 5, 5, 2, 3, 6] -->
+  <!-- x coords: 95, 150, 205, 260, 300, 355, 410, 465 -->
+  <!-- y = 305 - val*32 -> 1:273, 4:177, 3:209, 5:145, 5:145, 2:241, 3:209, 6:113 -->
+  <polyline points="95,273 150,177 205,209 260,145 300,145 355,241 410,209 465,113" fill="none" stroke="#3c4043" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Sightline from blue 5 (300,145) to 6 (465,113) -->
+  <line x1="308" y1="143" x2="455" y2="115" stroke="#1a73e8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-blue)"/>
+  <text x="382" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#1a73e8">直接看到右边更高的 6</text>
+
+  <!-- Points & Labels -->
+  <!-- 1 -->
+  <circle cx="95" cy="273" r="4.5" fill="#5f6368"/>
+  <text x="82" y="277" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#3c4043">1</text>
+
+  <!-- 4 -->
+  <circle cx="150" cy="177" r="4.5" fill="#5f6368"/>
+  <text x="150" y="164" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#3c4043">4</text>
+
+  <!-- 3 -->
+  <circle cx="205" cy="209" r="4.5" fill="#5f6368"/>
+  <text x="205" y="229" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#3c4043">3</text>
+
+  <!-- left 5 -->
+  <circle cx="260" cy="145" r="4.5" fill="#5f6368"/>
+  <text x="260" y="131" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#3c4043">5</text>
+
+  <!-- current blue 5 -->
+  <circle cx="300" cy="145" r="6" fill="#1a73e8" stroke="#ffffff" stroke-width="2"/>
+  <text x="300" y="129" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1a73e8">5</text>
+
+  <!-- blocked 2 -->
+  <circle cx="355" cy="241" r="5" fill="#d93025"/>
+  <text x="355" y="263" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#d93025">2</text>
+  <line x1="347" y1="258" x2="363" y2="258" stroke="#d93025" stroke-width="1.5"/>
+
+  <!-- blocked 3 -->
+  <circle cx="410" cy="209" r="5" fill="#d93025"/>
+  <text x="410" y="231" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#d93025">3</text>
+  <line x1="402" y1="226" x2="418" y2="226" stroke="#d93025" stroke-width="1.5"/>
+
+  <!-- peak 6 -->
+  <circle cx="465" cy="113" r="5.5" fill="#188038"/>
+  <text x="465" y="99" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#188038">6</text>
+
+  <!-- Blocked annotation -->
+  <rect x="308" y="270" width="136" height="22" rx="11" fill="#fce8e6"/>
+  <text x="376" y="285" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" fill="#c5221f">被 5 挡住 → 弹栈丢弃</text>
+
+  <!-- Direction pill at bottom left -->
+  <rect x="60" y="318" width="440" height="38" rx="10" fill="#f8f9fa" stroke="#e8eaed" stroke-width="1"/>
+  <text x="280" y="341" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" fill="#3c4043">← 遍历方向：从右往左（未来已遍历，栈内只留右侧“没被挡住的山”）</text>
+
+  <!-- Divider -->
+  <line x1="538" y1="36" x2="538" y2="348" stroke="#e8eaed" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Right Panel: Monotonic Stack State & 3 Steps -->
+  <text x="562" y="38" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#202124">单调栈内部（顶小底大）</text>
+  <text x="562" y="60" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#5f6368">存下标，对应温度从顶到底严格递增</text>
+
+  <!-- Stack bucket -->
+  <path d="M 594 84 L 594 236 L 690 236 L 690 84" fill="none" stroke="#5f6368" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="576" y="106" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" fill="#1a73e8">栈顶</text>
+  <text x="576" y="220" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" fill="#5f6368">栈底</text>
+
+  <!-- Stack items: 1, 4, 5, 6 (final state after scanning all) -->
+  <rect x="602" y="92" width="80" height="30" rx="6" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.2"/>
+  <text x="642" y="112" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#1a73e8">t = 1</text>
+
+  <rect x="602" y="128" width="80" height="30" rx="6" fill="#f1f3f4" stroke="#bdc1c6" stroke-width="1"/>
+  <text x="642" y="148" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#3c4043">t = 4</text>
+
+  <rect x="602" y="164" width="80" height="30" rx="6" fill="#f1f3f4" stroke="#bdc1c6" stroke-width="1"/>
+  <text x="642" y="184" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#3c4043">t = 5</text>
+
+  <rect x="602" y="200" width="80" height="30" rx="6" fill="#e6f4ea" stroke="#188038" stroke-width="1.2"/>
+  <text x="642" y="220" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#188038">t = 6</text>
+
+  <!-- Monotonicity callout -->
+  <text x="706" y="112" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#5f6368">最近</text>
+  <line x1="720" y1="122" x2="720" y2="204" stroke="#5f6368" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arrow-dark)"/>
+  <text x="728" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#3c4043">严格递增</text>
+  <text x="706" y="222" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#5f6368">最高</text>
+
+  <!-- 3-step summary box -->
+  <rect x="560" y="254" width="236" height="102" rx="10" fill="#f8f9fa" stroke="#dadce0" stroke-width="1"/>
+  <text x="574" y="276" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#202124">每步 3 件事（LIFO 后进先出）：</text>
+  <text x="574" y="298" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#3c4043">1. 弹出栈顶所有 t[stack[-1]] &lt;= t[i]</text>
+  <text x="574" y="319" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#1a73e8">2. 若栈非空，ans[i] = stack[-1] - i</text>
+  <text x="574" y="340" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#3c4043">3. 将当前下标 i 压入栈顶</text>
+</svg>

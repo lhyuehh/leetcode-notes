@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <rect width="960" height="440" fill="#ffffff"/>
+  <style>
+    .title { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 20px; font-weight: 600; fill: #111827; }
+    .h2b { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 16px; font-weight: 600; fill: #1e3a8a; }
+    .h2r { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 16px; font-weight: 600; fill: #b91c1c; }
+    .label { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14px; fill: #1f2937; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; fill: #1e40af; }
+    .muted { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 13px; fill: #6b7280; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#4b5563" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <text x="480" y="36" text-anchor="middle" class="title">239. 滑动窗口最大值：单调递减队列（只存下标！）</text>
+
+  <!-- Upper deque channel -->
+  <rect x="40" y="64" width="880" height="140" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="480" y="92" text-anchor="middle" class="h2b">单调递减双端队列 deque（老大哥在队头，更年轻的接班人在后面）</text>
+
+  <!-- Popleft -->
+  <text x="150" y="136" text-anchor="middle" class="h2r">3. 队头过期出队</text>
+  <text x="150" y="158" text-anchor="middle" class="mono">if i - q[0] &gt;= k:</text>
+  <text x="150" y="178" text-anchor="middle" class="mono">q.popleft()</text>
+  <line x1="310" y1="148" x2="245" y2="148" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Queue boxes -->
+  <rect x="320" y="122" width="88" height="52" rx="8" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="364" y="146" text-anchor="middle" class="mono">q[0]</text>
+  <text x="364" y="166" text-anchor="middle" class="muted">当前最大</text>
+
+  <rect x="424" y="122" width="88" height="52" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.4"/>
+  <text x="468" y="146" text-anchor="middle" class="mono">idx 2</text>
+  <text x="468" y="166" text-anchor="middle" class="muted">老二接班</text>
+
+  <rect x="528" y="122" width="88" height="52" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.4"/>
+  <text x="572" y="146" text-anchor="middle" class="mono">q[-1]</text>
+  <text x="572" y="166" text-anchor="middle" class="muted">最小备胎</text>
+
+  <!-- Pop back & push -->
+  <line x1="686" y1="148" x2="626" y2="148" stroke="#4b5563" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="795" y="132" text-anchor="middle" class="label" font-weight="600">1. 踢掉“又老又小” 2. 必入队</text>
+  <text x="795" y="156" text-anchor="middle" class="mono">while q and nums[i] &gt;= nums[q[-1]]:</text>
+  <text x="795" y="176" text-anchor="middle" class="mono">    q.pop()</text>
+  <text x="795" y="194" text-anchor="middle" class="mono">q.append(i)</text>
+
+  <!-- Bottom Left -->
+  <rect x="40" y="224" width="424" height="190" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="252" y="254" text-anchor="middle" class="h2b" fill="#065f46">为什么不用直接 max()？为什么是 O(n)？</text>
+  <text x="64" y="288" class="label">• 直接 max(切片) 每步 O(k)，总时间 O(n·k) 必超时。</text>
+  <text x="64" y="318" class="label">• 单调队列里每个下标最多进队 1 次、出队 1 次 → O(n)。</text>
+  <text x="64" y="348" class="label">• Python 必须用 collections.deque（popleft 是 O(1)，</text>
+  <text x="64" y="372" class="muted">  list.pop(0) 是 O(n) 会退化）。</text>
+
+  <!-- Bottom Right -->
+  <rect x="492" y="224" width="428" height="190" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="706" y="254" text-anchor="middle" class="h2r">三大防呆铁律（避坑清单）</text>
+  <text x="516" y="288" class="label">1. 永远存下标 i，不存值（否则无法判断过期）</text>
+  <text x="516" y="318" class="label">2. 公共动作 q.append(i) 放分支外，别把备胎丢了</text>
+  <text x="516" y="348" class="label">3. 连续清理用 while 不用 if，保证全清光</text>
+  <text x="516" y="382" class="mono">4. 凑满窗口 (i &gt;= k - 1) 时记 nums[q[0]]</text>
+</svg>

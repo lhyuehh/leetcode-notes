@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <rect width="960" height="440" fill="#ffffff"/>
+  <style>
+    .title { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 20px; font-weight: 600; fill: #111827; }
+    .h2b { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 16px; font-weight: 600; fill: #1e3a8a; }
+    .h2g { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 16px; font-weight: 600; fill: #065f46; }
+    .h2r { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 16px; font-weight: 600; fill: #b91c1c; }
+    .label { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14px; fill: #1f2937; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; fill: #1e40af; }
+    .muted { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 13px; fill: #6b7280; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#4b5563" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <text x="480" y="36" text-anchor="middle" class="title">146. LRU 缓存：哈希表 + 双向链表（左新右旧，全部 O(1)）</text>
+
+  <!-- Upper architecture -->
+  <rect x="34" y="60" width="230" height="148" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="149" y="90" text-anchor="middle" class="h2b">哈希表 self.cache</text>
+  <text x="149" y="118" text-anchor="middle" class="mono">key1 -&gt; Node1</text>
+  <text x="149" y="144" text-anchor="middle" class="mono">key2 -&gt; Node2</text>
+  <text x="149" y="182" text-anchor="middle" class="muted">负责 O(1) 找到节点</text>
+
+  <rect x="288" y="60" width="638" height="148" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="607" y="90" text-anchor="middle" class="h2g">双向链表（左护法 head ↔ 最新 ... 最久 ↔ 右护法 tail）</text>
+
+  <rect x="312" y="114" width="96" height="46" rx="8" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="360" y="142" text-anchor="middle" class="mono">head</text>
+
+  <line x1="408" y1="137" x2="444" y2="137" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="452" y="114" width="112" height="46" rx="8" fill="#a7f3d0" stroke="#059669" stroke-width="1.6"/>
+  <text x="508" y="142" text-anchor="middle" class="label">最新刚用</text>
+
+  <line x1="564" y1="137" x2="600" y2="137" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="608" y="114" width="112" height="46" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/>
+  <text x="664" y="142" text-anchor="middle" class="label">最久未用</text>
+
+  <line x1="720" y1="137" x2="756" y2="137" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="764" y="114" width="96" height="46" rx="8" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="812" y="142" text-anchor="middle" class="mono">tail</text>
+
+  <text x="607" y="190" text-anchor="middle" class="muted">初始化口诀：空链表不是 None，而是左右护法手拉手 head.next = tail; tail.prev = head</text>
+
+  <!-- Bottom Left -->
+  <rect x="34" y="226" width="430" height="190" rx="12" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="249" y="256" text-anchor="middle" class="h2b">4 个核心操作（全部 O(1)）</text>
+  <text x="58" y="290" class="label">1. _remove(node)：让 node.prev 与 node.next 牵手</text>
+  <text x="58" y="320" class="label">2. _insert2head(node)：塞进 head 和 head.next 中间</text>
+  <text x="58" y="350" class="label">3. get(key)：查表 → _move2head(node) → 返回 val</text>
+  <text x="58" y="380" class="label">4. put(k,v)：存在则改值移头；不存在则新建入表+插头</text>
+
+  <!-- Bottom Right -->
+  <rect x="492" y="226" width="434" height="190" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="709" y="256" text-anchor="middle" class="h2r">我容易犯的 4 个错</text>
+  <text x="516" y="290" class="label">1. __init__ 忘了 head.next = tail（首次插入报 None）</text>
+  <text x="516" y="320" class="label">2. put 新节点只入 cache 没插链表（变孤儿节点）</text>
+  <text x="516" y="350" class="label">3. get 传了 value 整数给 _move2head（要传 node！）</text>
+  <text x="516" y="380" class="label">4. 逐出只删链表忘了 del cache[old.key]（Node 要存 key）</text>
+</svg>

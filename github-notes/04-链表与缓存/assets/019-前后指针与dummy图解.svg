@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="920" height="460" fill="#ffffff" rx="12"/>
+
+  <!-- Title -->
+  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">019. 删除链表的倒数第 N 个结点：前后指针（定长木尺）与 dummy 避坑图解</text>
+  <text x="460" y="55" text-anchor="middle" font-size="12" fill="#64748b">核心铁律：单链表删节点必须停在目标的前驱；加 dummy 节点统一吞掉“删头节点”越界坑</text>
+
+  <!-- Row 1: Two Pitfalls -->
+  <!-- Pitfall 1 -->
+  <rect x="24" y="72" width="424" height="156" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="42" y="96" font-size="13.5" font-weight="700" fill="#b91c1c">❌ 坑 1：不加 dummy，间距 n + while fast</text>
+  <text x="42" y="114" font-size="11.5" fill="#7f1d1d">例：[1,2,3,4,5], n=2 → slow 停在 4 本身，结果错删了 5！</text>
+
+  <g transform="translate(46, 136)">
+    <rect x="0" y="8" width="44" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="22" y="29" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">1</text>
+    <line x1="44" y1="24" x2="62" y2="24" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+
+    <rect x="66" y="8" width="44" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="88" y="29" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">2</text>
+    <line x1="110" y1="24" x2="128" y2="24" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+
+    <rect x="132" y="8" width="44" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="154" y="29" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">3</text>
+    <line x1="176" y1="24" x2="194" y2="24" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+
+    <rect x="198" y="8" width="44" height="32" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+    <text x="220" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">4</text>
+    <text x="220" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">slow</text>
+    <line x1="242" y1="24" x2="260" y2="24" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+    <rect x="264" y="8" width="44" height="32" rx="6" fill="#ffffff" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <text x="286" y="29" text-anchor="middle" font-size="13" font-weight="600" fill="#b91c1c">5</text>
+    <text x="286" y="56" text-anchor="middle" font-size="10.5" fill="#b91c1c">被误删</text>
+    <line x1="308" y1="24" x2="326" y2="24" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+
+    <text x="354" y="29" text-anchor="middle" font-size="12" font-family="Menlo, monospace" fill="#64748b">None</text>
+    <text x="354" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">fast</text>
+  </g>
+
+  <!-- Pitfall 2 -->
+  <rect x="472" y="72" width="424" height="156" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="490" y="96" font-size="13.5" font-weight="700" fill="#c2410c">❌ 坑 2：不加 dummy，强行 range(n + 1)</text>
+  <text x="490" y="114" font-size="11.5" fill="#9a3412">例：[1], n=1（删头节点）→ 第 2 步对 None 取 .next 崩溃！</text>
+
+  <g transform="translate(510, 136)">
+    <rect x="0" y="8" width="54" height="32" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="27" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">head=1</text>
+    <line x1="54" y1="24" x2="108" y2="24" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+    <text x="81" y="16" text-anchor="middle" font-size="10.5" fill="#c2410c">第 1 步</text>
+
+    <rect x="114" y="8" width="60" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="144" y="29" text-anchor="middle" font-size="12.5" font-family="Menlo, monospace" fill="#475569">None</text>
+
+    <line x1="174" y1="24" x2="228" y2="24" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+    <text x="201" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">第 2 步</text>
+
+    <rect x="234" y="8" width="114" height="32" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1.8"/>
+    <text x="291" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">NoneType 报错!</text>
+
+    <text x="174" y="64" text-anchor="middle" font-size="11" fill="#9a3412">原因：从 head 出发只有 L 步，n == L 时走 L+1 步必越界</text>
+  </g>
+
+  <!-- Row 2: Correct Solution with dummy -->
+  <rect x="24" y="244" width="872" height="196" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="42" y="268" font-size="14" font-weight="700" fill="#15803d">✅ 标准正解：加 dummy 哨兵 + 间距 n+1（while fast）或 间距 n（while fast.next）</text>
+  <text x="42" y="287" font-size="11.5" fill="#166534">dummy 垫在 head 前面多出 1 步缓冲：既不越界，又让头节点拥有合法前驱，slow 稳停在目标前一个！</text>
+
+  <g transform="translate(52, 306)">
+    <!-- dummy -->
+    <rect x="0" y="14" width="76" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="38" y="37" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">dummy</text>
+    <line x1="76" y1="32" x2="106" y2="32" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+
+    <!-- 1 -->
+    <rect x="112" y="14" width="60" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="142" y="37" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">1</text>
+    <line x1="172" y1="32" x2="202" y2="32" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+
+    <!-- 2 -->
+    <rect x="208" y="14" width="60" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="238" y="37" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">2</text>
+    <line x1="268" y1="32" x2="298" y2="32" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+
+    <!-- 3 (slow) -->
+    <rect x="304" y="14" width="64" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+    <text x="336" y="37" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">3</text>
+    <text x="336" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">slow（前驱）</text>
+    <line x1="368" y1="32" x2="398" y2="32" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3" marker-end="url(#arr-gray)"/>
+
+    <!-- 4 (deleted) -->
+    <rect x="404" y="14" width="64" height="36" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <text x="436" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">4</text>
+    <text x="436" y="68" text-anchor="middle" font-size="11" fill="#b91c1c">被跳过删除</text>
+    <line x1="468" y1="32" x2="498" y2="32" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3" marker-end="url(#arr-gray)"/>
+
+    <!-- 5 -->
+    <rect x="504" y="14" width="64" height="36" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="536" y="37" text-anchor="middle" font-size="13" font-weight="600" fill="#15803d">5</text>
+    <text x="536" y="68" text-anchor="middle" font-size="10.5" fill="#166534">写法B: fast</text>
+    <line x1="568" y1="32" x2="604" y2="32" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+
+    <!-- None -->
+    <rect x="610" y="14" width="76" height="36" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="648" y="37" text-anchor="middle" font-size="12.5" font-family="Menlo, monospace" fill="#475569">None</text>
+    <text x="648" y="68" text-anchor="middle" font-size="10.5" fill="#166534">写法A: fast</text>
+
+    <!-- Bypass arc from 3 to 5 -->
+    <path d="M 336 12 Q 436 -18 534 11" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arr-green)"/>
+    <text x="436" y="-4" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">slow.next = slow.next.next</text>
+
+    <!-- Summary bar -->
+    <rect x="0" y="88" width="804" height="26" rx="6" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"/>
+    <text x="402" y="105" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534">写法 A：fast 先走 n+1 步 + while fast（停在 None）  |  写法 B：fast 先走 n 步 + while fast.next（停在尾节点）  →  完全等价！</text>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="920" height="430" fill="#FAFAFC" rx="12"/>
+  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1E293B">300. 最长递增子序列：二维爆内存 vs 一维 DP vs 贪心二分</text>
+
+  <!-- 顶部：为什么最初写法 MLE -->
+  <rect x="24" y="52" width="872" height="106" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8"/>
+  <text x="42" y="76" font-size="13.5" font-weight="bold" fill="#B91C1C">❌ 为什么最初 dfs(i, maxnum) + @cache 会超出内存限制（MLE）？</text>
+  <text x="42" y="102" font-size="12.5" fill="#7F1D1D">1. 状态数 O(N²)：i 有 2500 种 × maxnum 有 2500 种 ≈ 310 万个元组塞进 Python 字典 → 直接爆内存！</text>
+  <text x="42" y="126" font-size="12.5" fill="#7F1D1D">2. 非法分支进缓存：把 choose = 1 + dfs(i-1, nums[i]) 写在 if nums[i] &gt;= maxnum: 前面，白白把不能选的分支全算了一遍！</text>
+  <text x="42" y="148" font-size="11.5" font-weight="bold" fill="#991B1B">→ 破局关键：把“选或不选”换成“必须以 nums[i] 结尾”，直接砍掉第二维 maxnum，空间降到 O(N)！</text>
+
+  <!-- 左下：方法一 一维 DP O(N^2) -->
+  <rect x="24" y="174" width="424" height="236" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+  <rect x="24" y="174" width="424" height="34" rx="10" fill="#EFF6FF"/>
+  <text x="236" y="196" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1D4ED8">方法一：一维 DP（时间 O(N²) | 空间 O(N)）</text>
+
+  <text x="42" y="232" font-size="12.5" font-weight="bold" fill="#0F172A">状态定义：dp[i] = 必须以 nums[i] 结尾的 LIS 长度</text>
+  <text x="42" y="256" font-size="12" fill="#334155">• 初始化全为 1（每个数自己至少算长度 1）</text>
+  <text x="42" y="280" font-size="12" fill="#334155">• 来到位置 i，回头扫所有 j &lt; i：</text>
+  <text x="52" y="302" font-size="12" font-weight="bold" fill="#1E40AF">if nums[j] &lt; nums[i]: dp[i] = max(dp[i], dp[j] + 1)</text>
+  <text x="42" y="330" font-size="12" fill="#334155">• 最终答案：max(dp)（最长不一定停在末尾）</text>
+  <text x="42" y="390" font-size="12" font-weight="bold" fill="#64748B">为什么还是 O(N²)？内层必须扫完所有比它小的 j 挑最大 dp[j]</text>
+
+  <!-- 右下：方法二 贪心 + 二分 O(N log N) -->
+  <rect x="472" y="174" width="424" height="236" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+  <rect x="472" y="174" width="424" height="34" rx="10" fill="#ECFDF5"/>
+  <text x="684" y="196" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#047857">方法二：贪心 + 二分（时间 O(N log N) | 空间 O(N)）</text>
+
+  <text x="490" y="232" font-size="12.5" font-weight="bold" fill="#0F172A">核心反转：tails[k] = 长度为 k+1 的“最小结尾值”</text>
+  <text x="490" y="256" font-size="12" fill="#334155">• 同样长度，结尾越小后面越容易接新数！</text>
+  <text x="490" y="280" font-size="12" fill="#334155">• 新数 x 来了，用 bisect_left(tails, x) 二分找第一个 &gt;= x：</text>
+  <text x="500" y="302" font-size="12" font-weight="bold" fill="#047857">比所有数都大 → tails.append(x)（长度 +1）</text>
+  <text x="500" y="324" font-size="12" font-weight="bold" fill="#047857">否则 → tails[idx] = x（原地替换成更小结尾）</text>
+  <text x="490" y="354" font-size="12" fill="#334155">• 最终答案：len(tails)（注意 tails 本身不是真实子序列）</text>
+  <text x="490" y="390" font-size="12" font-weight="bold" fill="#065F46">例 [10,9,2,5,3,7] → [10]→[9]→[2]→[2,5]→[2,3]→[2,3,7]</text>
+</svg>

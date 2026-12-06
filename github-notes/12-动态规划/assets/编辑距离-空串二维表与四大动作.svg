@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" width="940" height="460">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; fill: #475569; text-anchor: middle; }
+      .hdr { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .cell { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .cell-base { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.5; }
+      .cell-hl { fill: #ccfbf1; stroke: #0f766e; stroke-width: 2.2; }
+      .cell-ans { fill: #0f766e; stroke: #0f766e; stroke-width: 2; }
+      .val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .val-w { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+      .card-teal { fill: #f0fdfa; stroke: #2dd4bf; stroke-width: 1.5; rx: 10; }
+      .card-coral { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.5; rx: 10; }
+      .h-teal { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14px; font-weight: 700; fill: #0f766e; }
+      .h-coral { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14px; font-weight: 700; fill: #c2410c; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", ui-monospace, monospace; font-size: 12.2px; fill: #334155; }
+      .bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .bar { fill: #0f172a; rx: 8; }
+      .w-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 600; fill: #f8fafc; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="460"/>
+  <text class="title" x="470" y="34">072. 编辑距离：加上空串 "" 的二维 DP 表格与四大动作（horse → ros）</text>
+  <text class="sub" x="470" y="56">站在目标格子 (i, j) 往回看（由果索因）：只看左上、正左、正上三个邻居！</text>
+
+  <!-- 6x4 Grid on Left (cell size 58x46, start x=92, y=104) -->
+  <!-- Column Headers -->
+  <text class="hdr" x="121" y="88">""</text>
+  <text class="hdr" x="179" y="88">r</text>
+  <text class="hdr" x="237" y="88">o</text>
+  <text class="hdr" x="295" y="88">s</text>
+
+  <!-- Row Headers -->
+  <text class="hdr" x="70" y="127">""</text>
+  <text class="hdr" x="70" y="173">h</text>
+  <text class="hdr" x="70" y="219">o</text>
+  <text class="hdr" x="70" y="265">r</text>
+  <text class="hdr" x="70" y="311">s</text>
+  <text class="hdr" x="70" y="357">e</text>
+
+  <!-- Row 0 (Base: 0,1,2,3) -->
+  <rect class="cell-base" x="92" y="104" width="58" height="46"/><text class="val" x="121" y="127">0</text>
+  <rect class="cell-base" x="150" y="104" width="58" height="46"/><text class="val" x="179" y="127">1</text>
+  <rect class="cell-base" x="208" y="104" width="58" height="46"/><text class="val" x="237" y="127">2</text>
+  <rect class="cell-base" x="266" y="104" width="58" height="46"/><text class="val" x="295" y="127">3</text>
+
+  <!-- Row 1: h -->
+  <rect class="cell-base" x="92" y="150" width="58" height="46"/><text class="val" x="121" y="173">1</text>
+  <rect class="cell" x="150" y="150" width="58" height="46"/><text class="val" x="179" y="173">1</text>
+  <rect class="cell" x="208" y="150" width="58" height="46"/><text class="val" x="237" y="173">2</text>
+  <rect class="cell" x="266" y="150" width="58" height="46"/><text class="val" x="295" y="173">3</text>
+
+  <!-- Row 2: o -->
+  <rect class="cell-base" x="92" y="196" width="58" height="46"/><text class="val" x="121" y="219">2</text>
+  <rect class="cell" x="150" y="196" width="58" height="46"/><text class="val" x="179" y="219">2</text>
+  <rect class="cell-hl" x="208" y="196" width="58" height="46"/><text class="val" x="237" y="219">1</text>
+  <rect class="cell" x="266" y="196" width="58" height="46"/><text class="val" x="295" y="219">2</text>
+
+  <!-- Row 3: r -->
+  <rect class="cell-base" x="92" y="242" width="58" height="46"/><text class="val" x="121" y="265">3</text>
+  <rect class="cell" x="150" y="242" width="58" height="46"/><text class="val" x="179" y="265">2</text>
+  <rect class="cell" x="208" y="242" width="58" height="46"/><text class="val" x="237" y="265">2</text>
+  <rect class="cell" x="266" y="242" width="58" height="46"/><text class="val" x="295" y="265">2</text>
+
+  <!-- Row 4: s -->
+  <rect class="cell-base" x="92" y="288" width="58" height="46"/><text class="val" x="121" y="311">4</text>
+  <rect class="cell" x="150" y="288" width="58" height="46"/><text class="val" x="179" y="311">3</text>
+  <rect class="cell" x="208" y="288" width="58" height="46"/><text class="val" x="237" y="311">3</text>
+  <rect class="cell" x="266" y="288" width="58" height="46"/><text class="val" x="295" y="311">2</text>
+
+  <!-- Row 5: e -->
+  <rect class="cell-base" x="92" y="334" width="58" height="46"/><text class="val" x="121" y="357">5</text>
+  <rect class="cell" x="150" y="334" width="58" height="46"/><text class="val" x="179" y="357">4</text>
+  <rect class="cell" x="208" y="334" width="58" height="46"/><text class="val" x="237" y="357">4</text>
+  <rect class="cell-ans" x="266" y="334" width="58" height="46"/><text class="val-w" x="295" y="357">3</text>
+
+  <!-- Neighbor Arrows into (o, o) -->
+  <line x1="188" y1="182" x2="218" y2="206" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <text class="txt" x="338" y="126">← 第 0 行 dp[0][j] = j (全插入)</text>
+  <text class="txt" x="338" y="150">   (i &lt; 0 的空串边界)</text>
+  <text class="txt" x="40" y="398">↑ 第 0 列 dp[i][0] = i (全删除)</text>
+
+  <!-- Right Panel: 4 Actions & Pitfalls -->
+  <rect class="card-teal" x="396" y="170" width="524" height="106"/>
+  <text class="h-teal" x="414" y="196">四大动作（看 word1[i-1] 与 word2[j-1]）：</text>
+  <text class="txt" x="414" y="218">• 相等：天然对齐 → 直接照抄左上 dp[i-1][j-1]</text>
+  <text class="txt" x="414" y="238">• 不等：1 + min(正左插入 dp[i][j-1], 正上删除 dp[i-1][j], 左上替换 dp[i-1][j-1])</text>
+  <text class="bold" x="414" y="260">（例：(o, o) 字符相等，直接从左上角 1 照抄过来 = 1）</text>
+
+  <rect class="card-coral" x="396" y="288" width="524" height="104"/>
+  <text class="h-coral" x="414" y="314">我容易犯的 3 个错：</text>
+  <text class="txt" x="414" y="336">1. ❌ 第 0 行/列错初始化成全 1 → 空串变 i 长需 i 步，必须 dp[0][i]=i, dp[i][0]=i</text>
+  <text class="txt" x="414" y="356">2. ❌ 二维数组错写 [0 for _ in range(n+1)]*(m+1) → 必须 [[0]*(n+1) for _ in range(m+1)]</text>
+  <text class="txt" x="414" y="376">3. ❌ else 里漏写“替换 dp[i-1][j-1]+1” → 会把 "a"→"b" 错算成 2 步</text>
+
+  <!-- Bottom Bar -->
+  <rect class="bar" x="20" y="408" width="900" height="36"/>
+  <text class="w-txt" x="470" y="431">思维突破：写 DP 永远站在终点 (i, j) 往回看（由果索因），不要站在小状态 (h, ro) 猜下一步去哪！</text>
+</svg>

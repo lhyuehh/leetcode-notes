@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 17.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; fill: #475569; text-anchor: middle; }
+      .card-bad { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.6; rx: 12; }
+      .card-teal { fill: #f0fdfa; stroke: #2dd4bf; stroke-width: 1.6; rx: 12; }
+      .card-blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 1.6; rx: 12; }
+      .h-bad { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14.5px; font-weight: 700; fill: #b91c1c; }
+      .h-teal { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14.5px; font-weight: 700; fill: #0f766e; }
+      .h-blue { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14.5px; font-weight: 700; fill: #1d4ed8; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.2px; fill: #334155; }
+      .bold-bad { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.3px; font-weight: 700; fill: #b91c1c; }
+      .bar { fill: #0f172a; rx: 8; }
+      .w-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 600; fill: #f8fafc; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="440"/>
+  <text class="title" x="470" y="34">046. 全排列：戒掉“定长下标覆盖”与“动态 append/pop”混用</text>
+  <text class="sub" x="470" y="56">两套状态维护方式必须二选一成对使用，且两种写法收集答案时都必须写 path.copy()</text>
+
+  <!-- Col 1: Wrong Mix -->
+  <rect class="card-bad" x="18" y="76" width="290" height="296"/>
+  <text class="h-bad" x="34" y="106">❌ 混用报错（IndexError）</text>
+  <text class="code" x="34" y="138">path = []   # 空列表 len=0</text>
+  <text class="code" x="34" y="162">...</text>
+  <text class="code" x="34" y="186">path[i] = nums[j]  # ❌ 越界!</text>
+  <text class="code" x="34" y="210">chosen[j] = True</text>
+  <text class="code" x="34" y="234">dfs(i + 1)</text>
+  <text class="code" x="34" y="258">chosen[j] = False</text>
+  <text class="code" x="34" y="282">path.pop()         # ❌ 又弹出!</text>
+  <text class="bold-bad" x="34" y="320">• path=[] 不能用 path[i] 赋值</text>
+  <text class="bold-bad" x="34" y="344">• 就算预分配，pop() 后也会越界</text>
+
+  <!-- Col 2: Dynamic append/pop -->
+  <rect class="card-teal" x="325" y="76" width="290" height="296"/>
+  <text class="h-teal" x="341" y="106">✅ 改法 A：动态列表（通用）</text>
+  <text class="code" x="341" y="138">path = []</text>
+  <text class="code" x="341" y="162">if i == n:</text>
+  <text class="code" x="341" y="184">    ans.append(path.copy())</text>
+  <text class="code" x="341" y="206">    return</text>
+  <text class="code" x="341" y="232">path.append(nums[j])  # ✅ 成对</text>
+  <text class="code" x="341" y="254">chosen[j] = True</text>
+  <text class="code" x="341" y="276">dfs(i + 1)</text>
+  <text class="code" x="341" y="298">chosen[j] = False</text>
+  <text class="code" x="341" y="320">path.pop()            # ✅ 成对</text>
+  <text class="txt" x="341" y="352">最稳妥，直接通杀所有不定长回溯</text>
+
+  <!-- Col 3: Fixed-length overwrite -->
+  <rect class="card-blue" x="632" y="76" width="290" height="296"/>
+  <text class="h-blue" x="648" y="106">✅ 改法 B：定长覆盖（免 pop）</text>
+  <text class="code" x="648" y="138">path = [0] * n        # ✅ 预分配</text>
+  <text class="code" x="648" y="162">if i == n:</text>
+  <text class="code" x="648" y="184">    ans.append(path.copy())</text>
+  <text class="code" x="648" y="206">    return</text>
+  <text class="code" x="648" y="232">path[i] = nums[j]     # ✅ 直接覆盖</text>
+  <text class="code" x="648" y="254">chosen[j] = True</text>
+  <text class="code" x="648" y="276">dfs(i + 1)</text>
+  <text class="code" x="648" y="298">chosen[j] = False     # ✅ 不写 pop!</text>
+  <text class="txt" x="648" y="352">注意：仍必写 path.copy()（同列表）</text>
+
+  <!-- Bottom Bar -->
+  <rect class="bar" x="18" y="388" width="904" height="36"/>
+  <text class="w-txt" x="470" y="411">黄金配对口诀：要么「path=[] + append + pop」，要么「path=[0]*n + path[i]=x（无 pop）」，绝不混用！</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" width="940" height="460">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; fill: #475569; text-anchor: middle; }
+      .hdr-teal { fill: #0f766e; rx: 8; }
+      .hdr-blue { fill: #2563eb; rx: 8; }
+      .hdr-coral { fill: #ea580c; rx: 8; }
+      .hdr-navy { fill: #1e293b; rx: 8; }
+      .cell { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
+      .w-h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14.5px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .w-sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", ui-monospace, monospace; font-size: 12px; fill: #f1f5f9; text-anchor: middle; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.2px; fill: #334155; }
+      .bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .bar { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.4; rx: 8; }
+      .bar-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #1e40af; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="460"/>
+  <text class="title" x="470" y="34">DP 的两个正交维度：子问题定义（前缀 vs 后缀）× 求解顺序（自顶向下 vs 自底向上）</text>
+  <text class="sub" x="470" y="56">状态转移方程完全相同！区别只在「状态怎么切分」与「先算谁、再算谁」</text>
+
+  <!-- Column Headers -->
+  <rect class="hdr-teal" x="230" y="76" width="335" height="58"/>
+  <text class="w-h" x="397" y="99">前缀 DP（看前 0..i 个）</text>
+  <text class="w-sub" x="397" y="121">f[i] = max(f[i-1], f[i-2] + nums[i])</text>
+
+  <rect class="hdr-blue" x="580" y="76" width="335" height="58"/>
+  <text class="w-h" x="747" y="99">后缀 DP（看后 i..n-1 个）</text>
+  <text class="w-sub" x="747" y="121">f[i] = max(f[i+1], f[i+2] + nums[i])</text>
+
+  <!-- Row 1 Header -->
+  <rect class="hdr-coral" x="25" y="148" width="190" height="116"/>
+  <text class="w-h" x="120" y="186">自顶向下</text>
+  <text class="w-sub" x="120" y="210">记忆化搜索 @cache</text>
+  <text class="w-sub" x="120" y="232">从完整问题往下拆</text>
+
+  <!-- Cell (1,1) -->
+  <rect class="cell" x="230" y="148" width="335" height="116"/>
+  <text class="bold" x="248" y="174">dfs(n - 1) 往 0 拆（i &lt; 0 停）</text>
+  <text class="code" x="248" y="200">if i &lt; 0: return 0</text>
+  <text class="code" x="248" y="222">max(dfs(i-1), dfs(i-2) + nums[i])</text>
+  <text class="txt" x="248" y="246">依赖左边的更小下标</text>
+
+  <!-- Cell (1,2) -->
+  <rect class="cell" x="580" y="148" width="335" height="116"/>
+  <text class="bold" x="598" y="174">dfs(0) 往 n - 1 拆（i &gt;= n 停）</text>
+  <text class="code" x="598" y="200">if i &gt;= n: return 0</text>
+  <text class="code" x="598" y="222">max(dfs(i+1), dfs(i+2) + nums[i])</text>
+  <text class="txt" x="598" y="246">依赖右边的更大下标</text>
+
+  <!-- Row 2 Header -->
+  <rect class="hdr-navy" x="25" y="278" width="190" height="116"/>
+  <text class="w-h" x="120" y="316">自底向上</text>
+  <text class="w-sub" x="120" y="340">循环递推 for</text>
+  <text class="w-sub" x="120" y="362">从最小边界往上拼</text>
+
+  <!-- Cell (2,1) -->
+  <rect class="cell" x="230" y="278" width="335" height="116"/>
+  <text class="bold" x="248" y="304">从小到大正序填表：dp[0] → dp[n+1]</text>
+  <text class="code" x="248" y="330">for i, x in enumerate(nums):</text>
+  <text class="code" x="248" y="352">    dp[i+2] = max(dp[i+1], dp[i] + x)</text>
+  <text class="txt" x="248" y="376">返回 dp[n + 1]（方程完全相同！）</text>
+
+  <!-- Cell (2,2) -->
+  <rect class="cell" x="580" y="278" width="335" height="116"/>
+  <text class="bold" x="598" y="304">从大到小倒序填表：dp[n-1] → dp[0]</text>
+  <text class="code" x="598" y="330">for i in range(n - 1, -1, -1):</text>
+  <text class="code" x="598" y="352">    dp[i] = max(dp[i+1], dp[i+2] + nums[i])</text>
+  <text class="txt" x="598" y="376">返回 dp[0]（方程完全相同！）</text>
+
+  <!-- Bottom Note -->
+  <rect class="bar" x="25" y="408" width="890" height="36"/>
+  <text class="bar-txt" x="470" y="430">打家劫舍 II 环形破局：拆成两个线性打家劫舍 I（nums[:-1] 与 nums[1:] 取 max，len==1 特判），四格任选其一即可！</text>
+</svg>

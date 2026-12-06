@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; fill: #475569; text-anchor: middle; }
+      .card-coral { fill: #fff7ed; stroke: #fb923c; stroke-width: 1.8; rx: 12; }
+      .card-teal { fill: #f0fdfa; stroke: #2dd4bf; stroke-width: 1.6; rx: 12; }
+      .card-navy { fill: #f8fafc; stroke: #334155; stroke-width: 1.6; rx: 12; }
+      .card-blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 1.6; rx: 12; }
+      .card-purple { fill: #faf5ff; stroke: #c084fc; stroke-width: 1.6; rx: 12; }
+      .h-coral { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #c2410c; }
+      .h-teal { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14.5px; font-weight: 700; fill: #0f766e; }
+      .h-navy { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+      .h-blue { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14.5px; font-weight: 700; fill: #1d4ed8; }
+      .h-purple { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14.5px; font-weight: 700; fill: #7e22ce; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", ui-monospace, monospace; font-size: 12.2px; fill: #334155; }
+      .bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="440"/>
+  <text class="title" x="470" y="34">回溯 vs 四大 DP 题型（线性 / 0-1 背包 / 状态机 / 树形）</text>
+  <text class="sub" x="470" y="56">回溯是独立策略（列出所有方案）；四大 DP 全都是 DP（只是状态载体和维度不同）</text>
+
+  <!-- Left Column: Backtracking -->
+  <rect class="card-coral" x="20" y="76" width="248" height="342"/>
+  <text class="h-coral" x="38" y="108">回溯（独立策略）</text>
+  <text class="bold" x="38" y="142">• 目标：列出所有具体方案</text>
+  <text class="txt" x="38" y="168">• 写法：在决策树上递归</text>
+  <text class="txt" x="38" y="190">  枚举 + pop() 恢复现场</text>
+  <text class="txt" x="38" y="212">• 收集：ans.append(path.copy())</text>
+  <text class="bold" x="38" y="256">代表题（已 AC）：</text>
+  <text class="txt" x="38" y="280">• 17. 电话号码字母组合</text>
+  <text class="txt" x="38" y="302">• 78. 子集</text>
+  <text class="txt" x="38" y="324">• 131. 分割回文串</text>
+  <text class="txt" x="38" y="370">（注：131 要所有切法→回溯；</text>
+  <text class="txt" x="38" y="390"> 139 只问能不能→线性 DP）</text>
+
+  <!-- Grid 2x2 for 4 DP types -->
+  <!-- 1. 线性 DP -->
+  <rect class="card-teal" x="288" y="76" width="306" height="162"/>
+  <text class="h-teal" x="306" y="106">1. 线性 DP（最基础）</text>
+  <text class="txt" x="306" y="132">• 状态：只看下标 dp[i] 或双串 dp[i][j]</text>
+  <text class="txt" x="306" y="154">• 特点：顺着数组或字符串下标推进</text>
+  <text class="bold" x="306" y="184">代表题：</text>
+  <text class="txt" x="306" y="206">70 爬楼梯 · 139 单词拆分 · 300 LIS · 72 编辑距离</text>
+
+  <!-- 2. 0/1 背包 -->
+  <rect class="card-navy" x="614" y="76" width="306" height="162"/>
+  <text class="h-navy" x="632" y="106">2. 0/1 背包（线性 + 容量维度）</text>
+  <text class="txt" x="632" y="132">• 状态：dp[i][c]（前 i 个物品凑容量 c）</text>
+  <text class="txt" x="632" y="154">• 特点：选或不选，一维滚成容量倒序</text>
+  <text class="bold" x="632" y="184">代表题：</text>
+  <text class="txt" x="632" y="206">416 分割等和子集 · 494 目标和（完全背包正序）</text>
+
+  <!-- 3. 状态机 DP -->
+  <rect class="card-blue" x="288" y="256" width="306" height="162"/>
+  <text class="h-blue" x="306" y="286">3. 状态机 DP（线性 + 模式维度）</text>
+  <text class="txt" x="306" y="312">• 状态：dp[i][s]（第 i 天处于某种状态 s）</text>
+  <text class="txt" x="306" y="334">• 特点：如持仓/空仓、或 max/min 双状态互转</text>
+  <text class="bold" x="306" y="364">代表题：</text>
+  <text class="txt" x="306" y="386">152 乘积最大子数组 · 122/309 买卖股票系列</text>
+
+  <!-- 4. 树形 DP -->
+  <rect class="card-purple" x="614" y="256" width="306" height="162"/>
+  <text class="h-purple" x="632" y="286">4. 树形 DP（载体变成树 + 后序归）</text>
+  <text class="txt" x="632" y="312">• 状态：dfs(node) 返回子树的最优贡献</text>
+  <text class="txt" x="632" y="334">• 特点：后序拿左右子树结果汇总 + 全局打擂台</text>
+  <text class="bold" x="632" y="364">代表题：</text>
+  <text class="txt" x="632" y="386">543 二叉树直径 · 124 最大路径和 · 337 打家劫舍 III</text>
+</svg>

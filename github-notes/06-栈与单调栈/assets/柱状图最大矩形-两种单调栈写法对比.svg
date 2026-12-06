@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" width="840" height="360">
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3c4043" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#188038" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#d93025" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="840" height="360" rx="16" fill="#ffffff" stroke="#dadce0" stroke-width="1"/>
+
+  <text x="420" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#202124">84 题两种单调栈写法对比：同一时刻结算高度 2（面积 = 2 × 4 = 8）</text>
+
+  <!-- Vertical divider -->
+  <line x1="420" y1="58" x2="420" y2="294" stroke="#dadce0" stroke-width="1.2"/>
+
+  <!-- ================= LEFT PANEL: Method A ================= -->
+  <text x="210" y="72" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14.5" font-weight="600" fill="#174ea6">写法 A：只存下标（出栈看脚下 L）</text>
+
+  <!-- Baseline Left -->
+  <line x1="36" y1="224" x2="386" y2="224" stroke="#3c4043" stroke-width="1.4"/>
+  <!-- Bars: w=42, step=46, start x=44, unit=20px -->
+  <!-- 0:2, 1:1, 2:5, 3:6, 4:2, 5:3, 6:0 -->
+  <rect x="44" y="184" width="42" height="40" fill="#f8f9fa" stroke="#5f6368" stroke-width="1"/>
+  <text x="65" y="177" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#3c4043">2</text>
+  <text x="65" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5f6368">0</text>
+
+  <rect x="90" y="204" width="42" height="20" fill="#5f6368" stroke="#202124" stroke-width="1.2"/>
+  <text x="111" y="197" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600" fill="#202124">1</text>
+  <text x="111" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600" fill="#202124">1</text>
+
+  <rect x="136" y="124" width="42" height="100" fill="#ffffff" stroke="#5f6368" stroke-width="1"/>
+  <text x="157" y="117" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#3c4043">5</text>
+  <text x="157" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5f6368">2</text>
+
+  <rect x="182" y="104" width="42" height="120" fill="#ffffff" stroke="#5f6368" stroke-width="1"/>
+  <text x="203" y="97" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#3c4043">6</text>
+  <text x="203" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5f6368">3</text>
+
+  <rect x="228" y="184" width="42" height="40" fill="#ffffff" stroke="#5f6368" stroke-width="1"/>
+  <text x="249" y="177" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#3c4043">2</text>
+  <text x="249" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5f6368">4</text>
+
+  <rect x="274" y="164" width="42" height="60" fill="#ffffff" stroke="#5f6368" stroke-width="1"/>
+  <text x="295" y="157" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#3c4043">3</text>
+  <text x="295" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5f6368">5</text>
+
+  <!-- Blue shaded rectangle covering bars 2,3,4,5 (x=136..316, width=180, height=40) -->
+  <rect x="136" y="184" width="180" height="40" fill="#4285f4" fill-opacity="0.35" stroke="#1a73e8" stroke-width="1.6"/>
+
+  <!-- Sentinel 0 at i=6 -->
+  <text x="342" y="216" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600" fill="#c5221f">0</text>
+  <text x="342" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600" fill="#c5221f">6</text>
+
+  <!-- Callouts Left -->
+  <text x="86" y="128" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#3c4043">L = 新栈顶 = 1</text>
+  <text x="86" y="143" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" fill="#5f6368">（矮墙不算在内）</text>
+  <line x1="98" y1="150" x2="108" y2="188" stroke="#3c4043" stroke-width="1.4" marker-end="url(#a-gray)"/>
+
+  <text x="352" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#c5221f">R = i = 6</text>
+  <text x="352" y="171" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" fill="#5f6368">（矮墙不算）</text>
+  <line x1="350" y1="178" x2="344" y2="202" stroke="#d93025" stroke-width="1.4" marker-end="url(#a-red)"/>
+
+  <!-- Formula Card Left -->
+  <rect x="44" y="254" width="332" height="44" rx="8" fill="#e8f0fe"/>
+  <text x="210" y="272" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#202124">弹出下标 4 → 看脚下新栈顶 L = 1</text>
+  <text x="210" y="290" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#174ea6">宽度 = R - L - 1 = 6 - 1 - 1 = 4</text>
+
+  <!-- ================= RIGHT PANEL: Method B ================= -->
+  <text x="630" y="72" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14.5" font-weight="600" fill="#137333">写法 B：存 (start, h)（入栈自带左起点）</text>
+
+  <!-- Baseline Right -->
+  <line x1="456" y1="224" x2="806" y2="224" stroke="#3c4043" stroke-width="1.4"/>
+  <!-- Bars: start x=464 -->
+  <rect x="464" y="184" width="42" height="40" fill="#f8f9fa" stroke="#5f6368" stroke-width="1"/>
+  <text x="485" y="177" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#3c4043">2</text>
+  <text x="485" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5f6368">0</text>
+
+  <rect x="510" y="204" width="42" height="20" fill="#e8eaed" stroke="#5f6368" stroke-width="1"/>
+  <text x="531" y="197" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5f6368">1</text>
+  <text x="531" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5f6368">1</text>
+
+  <rect x="556" y="124" width="42" height="100" fill="#ffffff" stroke="#5f6368" stroke-width="1"/>
+  <text x="577" y="117" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#3c4043">5</text>
+  <text x="577" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600" fill="#137333">2</text>
+
+  <rect x="602" y="104" width="42" height="120" fill="#ffffff" stroke="#5f6368" stroke-width="1"/>
+  <text x="623" y="97" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#3c4043">6</text>
+  <text x="623" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5f6368">3</text>
+
+  <rect x="648" y="184" width="42" height="40" fill="#ffffff" stroke="#5f6368" stroke-width="1"/>
+  <text x="669" y="177" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#3c4043">2</text>
+  <text x="669" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5f6368">4</text>
+
+  <rect x="694" y="164" width="42" height="60" fill="#ffffff" stroke="#5f6368" stroke-width="1"/>
+  <text x="715" y="157" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#3c4043">3</text>
+  <text x="715" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5f6368">5</text>
+
+  <!-- Green shaded rectangle covering bars 2,3,4,5 (x=556..736, width=180, height=40) -->
+  <rect x="556" y="184" width="180" height="40" fill="#34a853" fill-opacity="0.32" stroke="#188038" stroke-width="1.6"/>
+
+  <!-- Sentinel 0 at i=6 -->
+  <text x="762" y="216" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600" fill="#c5221f">0</text>
+  <text x="762" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600" fill="#c5221f">6</text>
+
+  <!-- Callouts Right -->
+  <text x="506" y="128" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#137333">start = 2</text>
+  <text x="506" y="143" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" fill="#5f6368">（左起点算在内）</text>
+  <line x1="520" y1="150" x2="552" y2="180" stroke="#188038" stroke-width="1.5" marker-end="url(#a-green)"/>
+
+  <text x="772" y="164" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#c5221f">当前 i = 6</text>
+  <line x1="770" y1="174" x2="764" y2="202" stroke="#d93025" stroke-width="1.4" marker-end="url(#a-red)"/>
+
+  <!-- Formula Card Right -->
+  <rect x="464" y="254" width="332" height="44" rx="8" fill="#e6f4ea"/>
+  <text x="630" y="272" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#202124">弹出 (2, 2) → 自带左起点 start = 2</text>
+  <text x="630" y="290" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#137333">宽度 = i - start = 6 - 2 = 4</text>
+
+  <!-- Bottom unified pill -->
+  <rect x="190" y="312" width="460" height="32" rx="16" fill="#f1f3f4"/>
+  <text x="420" y="333" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="600" fill="#202124">本质完全等价：start 永远等于 L + 1   ⇒   i - start ≡ R - L - 1</text>
+</svg>

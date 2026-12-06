@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" width="940" height="460">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 17.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .panel-bad { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.6; rx: 12; }
+      .panel-good { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.6; rx: 12; }
+      .h-bad { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #b91c1c; }
+      .h-good { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #0f766e; }
+      .edge { stroke: #64748b; stroke-width: 2; }
+      .node { fill: #ffffff; stroke: #0f172a; stroke-width: 2; }
+      .node-pq { fill: #ffedd5; stroke: #ea580c; stroke-width: 2.2; }
+      .node-lca { fill: #ccfbf1; stroke: #0f766e; stroke-width: 2.4; }
+      .node-bad { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.2; }
+      .node-txt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", ui-monospace, monospace; font-size: 12.2px; fill: #334155; }
+      .bad-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.2px; font-weight: 700; fill: #b91c1c; }
+      .ok-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", ui-monospace, monospace; font-size: 12px; font-weight: 700; fill: #0f766e; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="460"/>
+  <text class="title" x="470" y="34">236. 最近公共祖先：为什么“全局布尔 pexist/qexist”两头堵死，必须用局部返回值？</text>
+
+  <!-- Left Panel: Global Flag Counterexample -->
+  <rect class="panel-bad" x="18" y="54" width="442" height="388"/>
+  <text class="h-bad" x="38" y="84">❌ 反例 [0, 3, 2, 5, 1]（p=5, q=1 → 应返回 3）</text>
+
+  <line class="edge" x1="210" y1="124" x2="140" y2="176"/>
+  <line class="edge" x1="210" y1="124" x2="280" y2="176"/>
+  <line class="edge" x1="140" y1="176" x2="96" y2="232"/>
+  <line class="edge" x1="140" y1="176" x2="184" y2="232"/>
+
+  <circle class="node-bad" cx="210" cy="124" r="18"/>
+  <text class="node-txt" x="210" y="124">0</text>
+  <circle class="node-lca" cx="140" cy="176" r="18"/>
+  <text class="node-txt" x="140" y="176">3</text>
+  <circle class="node" cx="280" cy="176" r="18"/>
+  <text class="node-txt" x="280" y="176">2</text>
+  <circle class="node-pq" cx="96" cy="232" r="18"/>
+  <text class="node-txt" x="96" y="232">5</text>
+  <circle class="node-bad" cx="184" cy="232" r="18"/>
+  <text class="node-txt" x="184" y="232">1</text>
+
+  <text class="txt" x="38" y="274">1. 走到 5：全局 pexist = True</text>
+  <text class="bad-txt" x="38" y="296">2. 走到 1：全局 qexist = True → 节点 1 处已凑齐 True！</text>
+  <text class="txt" x="38" y="320">   • 若加 and front is None → front 提前锁死在 1 ❌</text>
+  <text class="txt" x="38" y="342">   • 若忘写 and front is None → 退回根 0 时被覆盖成 0 ❌</text>
+  <text class="bad-txt" x="38" y="372">根因：全局布尔分不清“在我的子树里”还是“隔壁子树”！</text>
+  <text class="txt" x="38" y="396">外加：nonlocal pexist = False 会直接语法报错（不能带 =）</text>
+
+  <!-- Right Panel: Local Return Value -->
+  <rect class="panel-good" x="480" y="54" width="442" height="388"/>
+  <text class="h-good" x="500" y="84">✅ 正解：依然只遍历 1 次，改用“局部返回值”</text>
+
+  <line class="edge" x1="680" y1="124" x2="610" y2="176"/>
+  <line class="edge" x1="680" y1="124" x2="750" y2="176"/>
+  <line class="edge" x1="610" y1="176" x2="566" y2="232"/>
+  <line class="edge" x1="610" y1="176" x2="654" y2="232"/>
+
+  <line x1="578" y1="216" x2="600" y2="192" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <line x1="642" y1="216" x2="620" y2="192" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <circle class="node" cx="680" cy="124" r="18"/>
+  <text class="node-txt" x="680" y="124">0</text>
+  <circle class="node-lca" cx="610" cy="176" r="18"/>
+  <text class="node-txt" x="610" y="176">3</text>
+  <circle class="node" cx="750" cy="176" r="18"/>
+  <text class="node-txt" x="750" y="176">2</text>
+  <circle class="node-pq" cx="566" cy="232" r="18"/>
+  <text class="node-txt" x="566" y="232">5</text>
+  <circle class="node-pq" cx="654" cy="232" r="18"/>
+  <text class="node-txt" x="654" y="232">1</text>
+
+  <text class="ok-txt" x="500" y="218">(T, F)</text>
+  <text class="ok-txt" x="682" y="218">(F, T)</text>
+  <text class="ok-txt" x="636" y="172">首个 (T, T) → front=3</text>
+
+  <text class="code" x="500" y="280">lp, lq = dfs(node.left)</text>
+  <text class="code" x="500" y="302">rp, rq = dfs(node.right)</text>
+  <text class="code" x="500" y="324">has_p = lp or rp or (node is p)</text>
+  <text class="code" x="500" y="346">has_q = lq or rq or (node is q)</text>
+  <text class="code" x="500" y="368">if has_p and has_q and front is None:</text>
+  <text class="code" x="500" y="390">    front = node   # 后序第一个凑齐，绝不覆盖！</text>
+  <text class="ok-txt" x="500" y="422">或者 5 行精简版：空或命中 p/q 直接 return root</text>
+</svg>

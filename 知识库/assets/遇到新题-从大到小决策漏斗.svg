@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 555" width="940" height="555">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .step1 { fill: #0f172a; rx: 10; }
+      .step2 { fill: #0f766e; rx: 10; }
+      .step3 { fill: #2563eb; rx: 10; }
+      .coral-box { fill: #ea580c; rx: 10; }
+      .knapsack-box { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.5; stroke-dasharray: 5 3; rx: 10; }
+      .impl-box { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.5; rx: 10; }
+      .bottom-bar { fill: #0f172a; rx: 8; }
+      .w-head { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14.5px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .w-sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.3px; fill: #e2e8f0; text-anchor: middle; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #334155; }
+      .k-h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #115e59; }
+      .k-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12px; fill: #1e293b; }
+      .b-h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e40af; text-anchor: middle; }
+      .b-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12px; fill: #1e293b; text-anchor: middle; }
+      .b-hl { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 11.8px; font-weight: 700; fill: #c2410c; text-anchor: middle; }
+      .line { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrow-dark); }
+      .line-teal { stroke: #0f766e; stroke-width: 2; fill: none; marker-end: url(#arrow-teal); }
+      .dash-teal { stroke: #0f766e; stroke-width: 1.6; stroke-dasharray: 4 3; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="555"/>
+  <text class="title" x="470" y="34">遇到一道题：从大层级到小层级的 3 步决策漏斗</text>
+
+  <!-- Step 1 -->
+  <rect class="step1" x="40" y="54" width="860" height="44"/>
+  <text class="w-head" x="470" y="81">第 1 层 · 定目标：题目要“所有具体方案”，还是“一个聚合值（最值 / 方案数 / True·False）”？</text>
+
+  <!-- Arrows from Step 1 -->
+  <path class="line" d="M 470 98 L 470 116 L 220 116 L 220 136"/>
+  <path class="line" d="M 470 98 L 470 116 L 660 116 L 660 136"/>
+  <text class="lbl" x="150" y="112">要所有方案</text>
+  <text class="lbl" x="710" y="112">要聚合值</text>
+
+  <!-- Left Branch: Backtracking -->
+  <rect class="coral-box" x="40" y="140" width="360" height="90"/>
+  <text class="w-head" x="220" y="164">回溯算法</text>
+  <text class="w-sub" x="220" y="186">用递归在决策树上枚举 + pop 恢复现场</text>
+  <text class="w-sub" x="220" y="206">dfs(i) 序号习惯：从小到大（0 → n，边界 i == n）</text>
+  <text class="w-sub" x="220" y="224">代表题：17 字母组合 · 78 子集 · 131 分割回文串</text>
+
+  <!-- Step 2 -->
+  <rect class="step2" x="430" y="140" width="470" height="72"/>
+  <text class="w-head" x="665" y="166">第 2 层 · 拆子问题：有没有重叠子问题？</text>
+  <text class="w-sub" x="665" y="192">无重叠 → 普通树递归（104 / 543） | 有重叠 → 动态规划（DP）</text>
+
+  <!-- Sub-note: Knapsack -->
+  <line class="line-teal" x1="560" y1="212" x2="560" y2="304"/>
+  <line class="dash-teal" x1="560" y1="258" x2="600" y2="258"/>
+  <rect class="knapsack-box" x="600" y="226" width="300" height="66"/>
+  <text class="k-h" x="614" y="248">若长成“容量约束下的选或不选”</text>
+  <text class="k-txt" x="614" y="268">→ 就是 DP 里的【背包模型】</text>
+  <text class="k-txt" x="614" y="284">（0/1 背包 416/494 vs 完全背包 322/139）</text>
+
+  <!-- Step 3 -->
+  <rect class="step3" x="290" y="308" width="540" height="44"/>
+  <text class="w-head" x="560" y="328">第 3 层 · 选写法 &amp; 定 dfs 序号方向（从大到小 vs 从小到大）</text>
+  <text class="w-sub" x="560" y="345">0/1 背包等前缀 DP 习惯从大到小（n-1 → 0）；切分/字符串习惯从小到大（0 → n）</text>
+
+  <!-- Arrows from Step 3 -->
+  <path class="line" d="M 560 352 L 560 368 L 265 368 L 265 384"/>
+  <path class="line" d="M 560 352 L 560 368 L 705 368 L 705 384"/>
+
+  <!-- Impl A -->
+  <rect class="impl-box" x="40" y="388" width="440" height="82"/>
+  <text class="b-h" x="260" y="410">写法 A：记忆化搜索（递归 + @cache）</text>
+  <text class="b-txt" x="260" y="432">先求稳：边界放最前，先确定 i 方向再写转移</text>
+  <text class="b-hl" x="260" y="454">• 0/1 背包：dfs(n-1, target) 倒着减 (i&lt;0 停) · 切分：dfs(0) 往后切 (i==n 停)</text>
+
+  <!-- Impl B -->
+  <rect class="impl-box" x="500" y="388" width="400" height="82"/>
+  <text class="b-h" x="700" y="410">写法 B：递推填表（for 循环 + dp 数组）</text>
+  <text class="b-txt" x="700" y="432">再优化：递推方向刚好与 dfs 序号方向相反！</text>
+  <text class="b-hl" x="700" y="454">• dfs 从大到小 → 递推从 0→n 顺填 · dfs 从小到大 → 递推从 n→0 倒填</text>
+
+  <!-- Bottom Bar -->
+  <rect class="bottom-bar" x="40" y="486" width="860" height="36"/>
+  <text class="w-sub" x="470" y="509">一句话定位：递归是工具，回溯和 DP 是策略；背包是 DP 常见题型，记忆化是 DP 递归写法（dfs 方向决定递推方向）</text>
+</svg>

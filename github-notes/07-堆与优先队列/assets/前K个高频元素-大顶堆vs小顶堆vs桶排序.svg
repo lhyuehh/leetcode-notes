@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="920" height="420" fill="#FAFAFC" rx="12"/>
+  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1E293B">347. 前 K 个高频元素：统计之后怎么选 Top-K？</text>
+
+  <!-- 顶部统计步骤 -->
+  <rect x="24" y="52" width="872" height="44" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="460" y="79" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1E40AF">第 1 步（所有解法共通）：Counter(nums) 遍历一遍统计频次 → O(N)   例：{1: 3, 2: 2, 3: 1}</text>
+
+  <!-- 方案一：取反大顶堆 -->
+  <rect x="24" y="112" width="280" height="206" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8"/>
+  <rect x="24" y="112" width="280" height="34" rx="10" fill="#EFF6FF"/>
+  <text x="164" y="134" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1D4ED8">做法一：取反大顶堆（你的思路）</text>
+  <text x="40" y="170" font-size="12" fill="#334155">1. 构造 [(-freq, num), ...]</text>
+  <text x="40" y="192" font-size="12" fill="#334155">2. heapify 原地建堆 → O(M)</text>
+  <text x="40" y="214" font-size="12" fill="#334155">3. heappop 弹出 k 次取 num</text>
+  <text x="40" y="246" font-size="12" font-weight="bold" fill="#1E40AF">注意：freq 必须放元组第 1 位！</text>
+  <text x="40" y="298" font-size="12.5" font-weight="bold" fill="#1D4ED8">时间 O(N + K log M) | 空间 O(M)</text>
+
+  <!-- 方案二：容量 K 小顶堆 -->
+  <rect x="320" y="112" width="280" height="206" rx="10" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.8"/>
+  <rect x="320" y="112" width="280" height="34" rx="10" fill="#F5F3FF"/>
+  <text x="460" y="134" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#6D28D9">做法二：容量 K 小顶堆（通用最优）</text>
+  <text x="336" y="170" font-size="12" fill="#334155">1. 堆里只存 (freq, num)</text>
+  <text x="336" y="192" font-size="12" fill="#334155">2. 不满 k 个直接 push</text>
+  <text x="336" y="214" font-size="12" fill="#334155">3. 满 k 且新 freq &gt; 堆顶时替换</text>
+  <text x="336" y="246" font-size="12" font-weight="bold" fill="#5B21B6">海量日志/流式数据首选！</text>
+  <text x="336" y="298" font-size="12.5" font-weight="bold" fill="#6D28D9">时间 O(N + M log K) | 空间 O(M)</text>
+
+  <!-- 方案三：桶排序 -->
+  <rect x="616" y="112" width="280" height="206" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+  <rect x="616" y="112" width="280" height="34" rx="10" fill="#ECFDF5"/>
+  <text x="756" y="134" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#047857">做法三：桶排序（理论极限 O(N)）</text>
+  <text x="632" y="170" font-size="12" fill="#334155">1. 开 buckets[0..N] 空桶</text>
+  <text x="632" y="192" font-size="12" fill="#334155">2. 把 freq 当下标：buckets[freq]</text>
+  <text x="632" y="214" font-size="12" fill="#334155">3. 从右往左倒着收集够 k 个</text>
+  <text x="632" y="246" font-size="12" font-weight="bold" fill="#065F46">不靠两两比较，直接突破 N log N</text>
+  <text x="632" y="298" font-size="12.5" font-weight="bold" fill="#047857">时间 O(N) | 空间 O(N)</text>
+
+  <!-- 底部避坑条 -->
+  <rect x="24" y="334" width="872" height="68" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="42" y="358" font-size="13" font-weight="bold" fill="#B91C1C">本题踩过的坑：只存 value 丢了 key + 小顶堆弹出第 k 小</text>
+  <text x="42" y="382" font-size="12" fill="#7F1D1D">❌ 只把 frequency.values() 放进堆，出堆时不知道对应哪个 num   |   ✅ 把 (-freq, num) 打包成元组一起进堆，按第 1 项比大小，出堆直接拿 num！</text>
+</svg>

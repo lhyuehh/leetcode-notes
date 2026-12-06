@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="920" height="430" fill="#FAFAFC" rx="12"/>
+  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1E293B">215. 数组中的第 K 个最大元素：两种堆解法 &amp; Python 语法避坑</text>
+
+  <!-- 左侧：取反大顶堆（你的 AC 做法） -->
+  <rect x="24" y="54" width="424" height="255" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+  <rect x="24" y="54" width="424" height="36" rx="10" fill="#EFF6FF"/>
+  <text x="236" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#1D4ED8">做法一：全量取反建大顶堆（你的 AC 写法）</text>
+
+  <text x="42" y="112" font-size="12.5" fill="#334155">原数组 nums = [3, 2, 1, 5, 6, 4], k = 2</text>
+
+  <!-- 取反转换 -->
+  <rect x="42" y="124" width="388" height="42" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="54" y="142" font-size="12" font-weight="bold" fill="#0F172A">① 逐元素取反：[-1 * num for num in nums]</text>
+  <text x="54" y="159" font-size="12" fill="#475569">得到 [-3, -2, -1, -5, -6, -4]（绝不能写 -1 * nums！）</text>
+
+  <!-- heapify -->
+  <rect x="42" y="176" width="388" height="42" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="54" y="194" font-size="12" font-weight="bold" fill="#0F172A">② 原地建堆：heapq.heapify(heap)  →  O(N)</text>
+  <text x="54" y="211" font-size="12" fill="#475569">小顶堆堆顶是最小值 -6（对应原数组最大值 6）</text>
+
+  <!-- heappop k 次 -->
+  <rect x="42" y="228" width="388" height="44" rx="6" fill="#ECFDF5" stroke="#10B981"/>
+  <text x="54" y="246" font-size="12" font-weight="bold" fill="#047857">③ 连续弹出 k 次：heappop(heap)  →  O(K log N)</text>
+  <text x="54" y="263" font-size="12" fill="#065F46">第1次 pop -6，第2次 pop -5 → 返回 -1 * (-5) = 5</text>
+
+  <text x="42" y="295" font-size="12" font-weight="bold" fill="#1D4ED8">总时间：O(N + K log N)   |   空间：O(N)</text>
+
+  <!-- 右侧：大小为 K 的小顶堆 -->
+  <rect x="472" y="54" width="424" height="255" rx="10" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>
+  <rect x="472" y="54" width="424" height="36" rx="10" fill="#F5F3FF"/>
+  <text x="684" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#6D28D9">做法二：容量 K 的小顶堆（Top-K 守门员模板）</text>
+
+  <text x="490" y="112" font-size="12.5" fill="#334155">只留最大的 k=2 个数，堆顶就是“第 2 大门槛”</text>
+
+  <rect x="490" y="124" width="388" height="48" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="502" y="143" font-size="12" font-weight="bold" fill="#0F172A">① 不足 k 个直接进：heap = [2, 3]</text>
+  <text x="502" y="161" font-size="12" fill="#475569">遇到 1：1 &lt; 堆顶 2，淘汰！</text>
+
+  <rect x="490" y="182" width="388" height="48" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="502" y="201" font-size="12" font-weight="bold" fill="#0F172A">② 遇到更大的就踢掉堆顶：heappushpop(heap, x)</text>
+  <text x="502" y="219" font-size="12" fill="#475569">遇到 5 → [3, 5]；遇到 6 → [5, 6]；遇到 4 &lt; 5 → 淘汰</text>
+
+  <rect x="490" y="240" width="388" height="32" rx="6" fill="#F5F3FF" stroke="#8B5CF6"/>
+  <text x="502" y="261" font-size="12" font-weight="bold" fill="#5B21B6">③ 遍历结束：堆顶 heap[0] = 5 即为第 2 大元素</text>
+
+  <text x="490" y="295" font-size="12" font-weight="bold" fill="#6D28D9">总时间：O(N log K)   |   空间：O(K)（海量数据首选）</text>
+
+  <!-- 底部避坑条 -->
+  <rect x="24" y="326" width="872" height="84" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="42" y="350" font-size="13.5" font-weight="bold" fill="#B91C1C">Python 语法高危坑：-1 * nums  vs  [-1 * num for num in nums]</text>
+  <text x="42" y="373" font-size="12.5" fill="#7F1D1D">❌  heap = -1 * nums     →  在 Python 中「整数 * 列表」是重复列表，负数直接变成空列表 []！</text>
+  <text x="42" y="395" font-size="12.5" fill="#047857">✅  heap = [-num for num in nums]   →  用列表推导式逐元素取反，再调用 heapq.heapify(heap)</text>
+</svg>

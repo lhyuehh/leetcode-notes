@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" width="940" height="420">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; fill: #475569; text-anchor: middle; }
+      .card-teal { fill: #f0fdfa; stroke: #2dd4bf; stroke-width: 1.6; rx: 12; }
+      .card-coral { fill: #fff7ed; stroke: #fb923c; stroke-width: 1.6; rx: 12; }
+      .h-teal { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #0f766e; }
+      .h-coral { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #c2410c; }
+      .box-w { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.4; rx: 8; }
+      .box-hl { fill: #ccfbf1; stroke: #0f766e; stroke-width: 2; rx: 8; }
+      .box-hl-c { fill: #ffedd5; stroke: #c2410c; stroke-width: 2; rx: 8; }
+      .b-txt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.2px; fill: #334155; }
+      .bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .bar { fill: #0f172a; rx: 8; }
+      .w-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 600; fill: #f8fafc; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="420"/>
+  <text class="title" x="470" y="34">推导思路方向：由果索因（填表法 Pull）vs 由因导果（刷表法 Push）</text>
+  <text class="sub" x="470" y="56">90% 经典 DP 站在终点往回看（收敛最简单）；图论扩散与跳跃扩展站在起点往外推（刷表更自然）</text>
+
+  <!-- Left Panel: 由果索因 (Pull) -->
+  <rect class="card-teal" x="20" y="76" width="440" height="278"/>
+  <text class="h-teal" x="38" y="106">由果索因 · 填表法（Pull：别人推我）</text>
+  <text class="txt" x="38" y="128">站在目标状态 (i, j) 往回看：“我是怎么来的？最后一步干了啥？”</text>
+
+  <!-- Mini converging diagram -->
+  <rect class="box-w" x="50" y="148" width="96" height="32"/><text class="b-txt" x="98" y="164">(i-1, j-1)</text>
+  <rect class="box-w" x="50" y="190" width="96" height="32"/><text class="b-txt" x="98" y="206">(i-1, j)</text>
+  <rect class="box-w" x="50" y="232" width="96" height="32"/><text class="b-txt" x="98" y="248">(i, j-1)</text>
+  <line x1="152" y1="164" x2="214" y2="198" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <line x1="152" y1="206" x2="214" y2="206" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <line x1="152" y1="248" x2="214" y2="214" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <rect class="box-hl" x="220" y="186" width="110" height="40"/><text class="b-txt" x="275" y="206">目标 dp[i][j]</text>
+  <text class="txt" x="342" y="202">收敛到固定</text>
+  <text class="txt" x="342" y="220">几个邻居!</text>
+
+  <text class="bold" x="38" y="294">适用（90% 面试 DP）：</text>
+  <text class="txt" x="38" y="316">• 72 编辑距离 · 1143 LCS · 70 爬楼梯 · 198 打家劫舍 · 0/1 背包</text>
+  <text class="txt" x="38" y="338">• 来源确定且有限，直接取 min / max / sum 即可</text>
+
+  <!-- Right Panel: 由因导果 (Push) -->
+  <rect class="card-coral" x="480" y="76" width="440" height="278"/>
+  <text class="h-coral" x="498" y="106">由因导果 · 刷表法（Push：我推别人）</text>
+  <text class="txt" x="498" y="128">站在当前小状态 cur 往外发散：“我能扩散 / 推进到哪些未来？”</text>
+
+  <!-- Mini diverging diagram -->
+  <rect class="box-hl-c" x="510" y="186" width="106" height="40"/><text class="b-txt" x="563" y="206">当前 cur</text>
+  <line x1="622" y1="198" x2="684" y2="164" stroke="#c2410c" stroke-width="2" marker-end="url(#arrow-coral)"/>
+  <line x1="622" y1="206" x2="684" y2="206" stroke="#c2410c" stroke-width="2" marker-end="url(#arrow-coral)"/>
+  <line x1="622" y1="214" x2="684" y2="248" stroke="#c2410c" stroke-width="2" marker-end="url(#arrow-coral)"/>
+  <rect class="box-w" x="690" y="148" width="106" height="32"/><text class="b-txt" x="743" y="164">邻居 1 / 边界</text>
+  <rect class="box-w" x="690" y="190" width="106" height="32"/><text class="b-txt" x="743" y="206">邻居 2 / 下一层</text>
+  <rect class="box-w" x="690" y="232" width="106" height="32"/><text class="b-txt" x="743" y="248">邻居 3 / 概率</text>
+  <text class="txt" x="806" y="202">主动往外</text>
+  <text class="txt" x="806" y="220">扩散更新!</text>
+
+  <text class="bold" x="498" y="294">适用（3 类必须/更自然的场景）：</text>
+  <text class="txt" x="498" y="316">• 图论 BFS / 拓扑：994 腐烂橘子 · 207 课程表</text>
+  <text class="txt" x="498" y="338">• 跳跃边界扩展：45 跳跃游戏 II · 概率/期望前向转移</text>
+
+  <!-- Bottom Bar -->
+  <rect class="bar" x="20" y="370" width="900" height="36"/>
+  <text class="w-txt" x="470" y="393">口诀：求最值/方案数且动作对称 → 站终点往回看（填表）；求扩散传播/往后能覆盖多远 → 站当前往外推（刷表）</text>
+</svg>

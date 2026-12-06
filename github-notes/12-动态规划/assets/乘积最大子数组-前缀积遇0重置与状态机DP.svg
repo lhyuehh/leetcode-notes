@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; fill: #475569; text-anchor: middle; }
+      .card-coral { fill: #fff7ed; stroke: #fb923c; stroke-width: 1.6; rx: 12; }
+      .card-teal { fill: #f0fdfa; stroke: #2dd4bf; stroke-width: 1.6; rx: 12; }
+      .h-coral { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #c2410c; }
+      .h-teal { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #0f766e; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.2px; fill: #334155; }
+      .bold-bad { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.2px; font-weight: 700; fill: #b91c1c; }
+      .bold-ok { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.2px; font-weight: 700; fill: #0f766e; }
+      .bar { fill: #0f172a; rx: 8; }
+      .w-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 600; fill: #f8fafc; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="440"/>
+  <text class="title" x="470" y="34">152. 乘积最大子数组：前缀积遇 0 重置 vs 状态机 DP（f_max, f_min）</text>
+  <text class="sub" x="470" y="56">两者均是时间 O(n)、空间 O(1)：状态机 DP 天然免疫 0 截断与浮点除法</text>
+
+  <!-- Left Panel: Prefix Product -->
+  <rect class="card-coral" x="20" y="76" width="440" height="296"/>
+  <text class="h-coral" x="38" y="106">解法一：前缀积 + 最大负数（我的 AC 思路）</text>
+  <text class="txt" x="38" y="128">0 把数组劈成独立段落：先更新 ans，再把 prefix/maxnegative 清零</text>
+
+  <text class="code" x="38" y="158">prefix *= x</text>
+  <text class="code" x="38" y="178">ans = max(ans, prefix)          # ① 先让 0 参与打擂台!</text>
+  <text class="code" x="38" y="198">if prefix &lt; 0 and maxnegative != 0:</text>
+  <text class="code" x="38" y="218">    ans = max(ans, prefix // maxnegative)  # 建议用 // 整除</text>
+  <text class="code" x="38" y="238">if prefix == 0:                 # ② 遇 0 整段重启</text>
+  <text class="code" x="38" y="258">    prefix = 1; maxnegative = 0</text>
+
+  <text class="bold-bad" x="38" y="294">踩坑提醒：</text>
+  <text class="txt" x="38" y="316">• 整数数组最小正前缀积永远是 1，无需维护 minpositive</text>
+  <text class="txt" x="38" y="338">• 遇 0 必须先更新 ans 再清零，否则 [-2, 0, -1] 会错</text>
+  <text class="txt" x="38" y="360">• 除法尽量用 // 整除而非 /，避免大数浮点精度丢失</text>
+
+  <!-- Right Panel: State Machine DP -->
+  <rect class="card-teal" x="480" y="76" width="440" height="296"/>
+  <text class="h-teal" x="498" y="106">解法二（更优雅）：状态机 DP（f_max, f_min）</text>
+  <text class="txt" x="498" y="128">同时维护以当前位置结尾的最大积与最小积（防负负得正）</text>
+
+  <text class="code" x="498" y="162">f_max = f_min = 1</text>
+  <text class="code" x="498" y="184">ans = float('-inf')</text>
+  <text class="code" x="498" y="206">for x in nums:</text>
+  <text class="code" x="498" y="228">    f_max, f_min = (max(f_max*x, f_min*x, x),</text>
+  <text class="code" x="498" y="248">                    min(f_max*x, f_min*x, x))</text>
+  <text class="code" x="498" y="270">    ans = max(ans, f_max)</text>
+
+  <text class="bold-ok" x="498" y="306">为什么更优雅？</text>
+  <text class="txt" x="498" y="328">• 遇 0 自动归零，下一位靠 max(..., x) 自动重启（零特判）</text>
+  <text class="txt" x="498" y="350">• 全程只有乘法与比较，无需除法、无需维护 maxnegative</text>
+
+  <!-- Bottom Bar -->
+  <rect class="bar" x="20" y="388" width="900" height="36"/>
+  <text class="w-txt" x="470" y="411">状态机 DP 铁律：写元组同时赋值 f_max, f_min = ...，避免新 f_max 覆盖旧值影响 f_min！</text>
+</svg>

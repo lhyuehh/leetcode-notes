@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" width="920" height="450">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .panel { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; rx: 12; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 17px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .p-title-bad { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #dc2626; }
+      .p-title-good { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #0f766e; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; fill: #475569; }
+      .edge { stroke: #64748b; stroke-width: 2; }
+      .node { fill: #ffffff; stroke: #0f172a; stroke-width: 2; }
+      .node-txt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .bad-box { fill: #fee2e2; stroke: #f87171; stroke-width: 1.8; stroke-dasharray: 5 3; rx: 8; }
+      .good-box { fill: #ccfbf1; stroke: #2dd4bf; stroke-width: 1.8; stroke-dasharray: 5 3; rx: 8; }
+      .code-bad { font-family: ui-monospace, SFMono-Regular, Menlo, "PingFang SC", monospace; font-size: 13px; font-weight: 700; fill: #b91c1c; }
+      .code-good { font-family: ui-monospace, SFMono-Regular, Menlo, "PingFang SC", monospace; font-size: 13px; font-weight: 700; fill: #115e59; }
+      .note { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="920" height="450"/>
+  <text class="title" x="460" y="34">102. 层序遍历：为什么 while 里面必须加 for _ in range(len(queue))？</text>
+
+  <!-- Left Panel: Without for loop -->
+  <rect class="panel" x="18" y="52" width="432" height="380"/>
+  <text class="p-title-bad" x="38" y="82">❌ 错误：只有 while（按单个父节点打包孩子）</text>
+  <text class="sub" x="38" y="103">测试用例：root = [1, 2, 3, 4, null, null, 5]</text>
+
+  <!-- Tree Left -->
+  <line class="edge" x1="234" y1="145" x2="154" y2="205"/>
+  <line class="edge" x1="234" y1="145" x2="314" y2="205"/>
+  <line class="edge" x1="154" y1="205" x2="114" y2="270"/>
+  <line class="edge" x1="314" y1="205" x2="354" y2="270"/>
+
+  <!-- Split boxes around 4 and 5 -->
+  <rect class="bad-box" x="80" y="242" width="68" height="56"/>
+  <rect class="bad-box" x="320" y="242" width="68" height="56"/>
+
+  <circle class="node" cx="234" cy="145" r="19"/>
+  <text class="node-txt" x="234" y="145">1</text>
+  <circle class="node" cx="154" cy="205" r="19"/>
+  <text class="node-txt" x="154" y="205">2</text>
+  <circle class="node" cx="314" cy="205" r="19"/>
+  <text class="node-txt" x="314" y="205">3</text>
+  <circle class="node" cx="114" cy="270" r="19"/>
+  <text class="node-txt" x="114" y="270">4</text>
+  <circle class="node" cx="354" cy="270" r="19"/>
+  <text class="node-txt" x="354" y="270">5</text>
+
+  <text class="code-bad" x="88" y="316">弹 2 → [4]</text>
+  <text class="code-bad" x="316" y="316">弹 3 → [5]</text>
+
+  <text class="note" x="38" y="352">• 每次 while 只弹出 1 个节点，把它的孩子单独 append</text>
+  <text class="note" x="38" y="374">• 同在第 3 层的 4 和 5 被强行拆成了两个小列表！</text>
+  <text class="code-bad" x="38" y="406">实际输出：[[1], [2, 3], [4], [5]]  ✗</text>
+
+  <!-- Right Panel: With for loop -->
+  <rect class="panel" x="470" y="52" width="432" height="380"/>
+  <text class="p-title-good" x="490" y="82">✅ 正确：while + for _ in range(len(queue))</text>
+  <text class="sub" x="490" y="103">每层先锁死人数 size = len(queue)，一口气弹完收进 level</text>
+
+  <!-- Tree Right -->
+  <line class="edge" x1="686" y1="145" x2="606" y2="205"/>
+  <line class="edge" x1="686" y1="145" x2="766" y2="205"/>
+  <line class="edge" x1="606" y1="205" x2="566" y2="270"/>
+  <line class="edge" x1="766" y1="205" x2="806" y2="270"/>
+
+  <!-- Unified box around 4 and 5 -->
+  <rect class="good-box" x="532" y="242" width="308" height="56"/>
+
+  <circle class="node" cx="686" cy="145" r="19"/>
+  <text class="node-txt" x="686" y="145">1</text>
+  <circle class="node" cx="606" cy="205" r="19"/>
+  <text class="node-txt" x="606" y="205">2</text>
+  <circle class="node" cx="766" cy="205" r="19"/>
+  <text class="node-txt" x="766" y="205">3</text>
+  <circle class="node" cx="566" cy="270" r="19"/>
+  <text class="node-txt" x="566" y="270">4</text>
+  <circle class="node" cx="806" cy="270" r="19"/>
+  <text class="node-txt" x="806" y="270">5</text>
+
+  <text class="code-good" x="576" y="316">第 3 层锁死 len(queue)=2 → level = [4, 5]</text>
+
+  <text class="note" x="490" y="352">• while 管“换层”，for 管“把当前层所有节点全弹完”</text>
+  <text class="note" x="490" y="374">• 统一原则：谁出队记谁的 val，开头先拦截 if not root</text>
+  <text class="code-good" x="490" y="406">预期输出：[[1], [2, 3], [4, 5]]  ✓</text>
+</svg>

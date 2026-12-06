@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" width="940" height="480">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .main-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 17.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .panel { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; rx: 12; }
+      .p-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .layer-lbl { font-family: ui-monospace, SFMono-Regular, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 700; fill: #0f766e; }
+      .layer-stop { font-family: ui-monospace, SFMono-Regular, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 700; fill: #c2410c; }
+      .edge { stroke: #64748b; stroke-width: 2; }
+      .node { fill: #ffffff; stroke: #0f172a; stroke-width: 2; }
+      .node-stop { fill: #ffedd5; stroke: #ea580c; stroke-width: 2.2; }
+      .node-txt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .stop-line { stroke: #fb923c; stroke-width: 1.8; stroke-dasharray: 6 4; }
+      .card-good { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.5; rx: 10; }
+      .card-bad { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.5; rx: 10; }
+      .card-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.5; rx: 10; }
+      .good-h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14px; font-weight: 700; fill: #115e59; }
+      .bad-h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14px; font-weight: 700; fill: #b91c1c; }
+      .blue-h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14px; font-weight: 700; fill: #1d4ed8; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", ui-monospace, monospace; font-size: 12.2px; fill: #334155; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="480"/>
+  <text class="main-title" x="470" y="34">17. 电话号码的字母组合：把 dfs(i) 拆成两类操作，边界条件永远放最前</text>
+
+  <!-- Left Panel: Decision Tree with Layer Roles -->
+  <rect class="panel" x="18" y="52" width="464" height="408"/>
+  <text class="p-title" x="38" y="82">示例 digits = "23"（n = 2）：看清 i = 0, 1, 2 各自做什么</text>
+
+  <!-- Layer 0 -->
+  <text class="layer-lbl" x="38" y="132">i = 0 (递归展开)</text>
+  <text class="txt" x="38" y="150">填 path[0]</text>
+  <!-- Layer 1 -->
+  <text class="layer-lbl" x="38" y="222">i = 1 (递归展开)</text>
+  <text class="txt" x="38" y="240">填 path[1]</text>
+  <!-- Stop Divider -->
+  <line class="stop-line" x1="32" y1="286" x2="466" y2="286"/>
+  <!-- Layer 2 (Base Case) -->
+  <text class="layer-stop" x="38" y="328">i = 2 = n (停止操作)</text>
+  <text class="txt" x="38" y="348">收集答案 + return</text>
+
+  <!-- Edges -->
+  <line class="edge" x1="310" y1="136" x2="225" y2="222"/>
+  <line class="edge" x1="310" y1="136" x2="310" y2="222"/>
+  <line class="edge" x1="310" y1="136" x2="395" y2="222"/>
+
+  <line class="edge" x1="225" y1="222" x2="178" y2="332"/>
+  <line class="edge" x1="225" y1="222" x2="232" y2="332"/>
+  <line class="edge" x1="225" y1="222" x2="286" y2="332"/>
+
+  <!-- Nodes -->
+  <circle class="node" cx="310" cy="136" r="20"/>
+  <text class="node-txt" x="310" y="136">""</text>
+
+  <circle class="node" cx="225" cy="222" r="20"/>
+  <text class="node-txt" x="225" y="222">"a"</text>
+  <circle class="node" cx="310" cy="222" r="20"/>
+  <text class="node-txt" x="310" y="222">"b"</text>
+  <circle class="node" cx="395" cy="222" r="20"/>
+  <text class="node-txt" x="395" y="222">"c"</text>
+
+  <circle class="node-stop" cx="178" cy="332" r="20"/>
+  <text class="node-txt" x="178" y="332">"ad"</text>
+  <circle class="node-stop" cx="232" cy="332" r="20"/>
+  <text class="node-txt" x="232" y="332">"ae"</text>
+  <circle class="node-stop" cx="286" cy="332" r="20"/>
+  <text class="node-txt" x="286" y="332">"af"</text>
+
+  <text class="txt" x="330" y="336">… (共 9 个叶子)</text>
+
+  <!-- Bottom summary left -->
+  <text class="txt" x="38" y="396">• 填完第 n-1 位后统一调用 dfs(n)，把“收答案并停下”</text>
+  <text class="txt" x="38" y="418">  全部交给 i == n 这一层统一处理，完全不用纠结 n-1！</text>
+  <text class="txt" x="38" y="440">• 退回 i = 1 后，for 循环自动覆盖 path[1] = 'e' → 'f'</text>
+
+  <!-- Right Panel: Two Categories & Coding Habit -->
+  <rect class="panel" x="498" y="52" width="424" height="408"/>
+  <text class="p-title" x="518" y="82">核心编码习惯：边界条件永远写在函数第一行</text>
+
+  <!-- Card 1: Good -->
+  <rect class="card-good" x="518" y="98" width="384" height="128"/>
+  <text class="good-h" x="534" y="122">✅ 正确：两类互斥操作（先判断停止，再向下递归）</text>
+  <text class="code" x="534" y="146">if i == n:                 # ① 停止操作：放最前！</text>
+  <text class="code" x="534" y="166">    ans.append(''.join(path))</text>
+  <text class="code" x="534" y="186">    return</text>
+  <text class="code" x="534" y="208">for c in MAPPING[int(digits[i])]:  # ② 递归展开</text>
+
+  <!-- Card 2: Bad -->
+  <rect class="card-bad" x="518" y="240" width="384" height="114"/>
+  <text class="bad-h" x="534" y="264">❌ 易错：纠结 i == n - 1 且写在 for 循环后面</text>
+  <text class="txt" x="534" y="288">1. i = n - 1 时先跑进 for，会继续调用 dfs(n)</text>
+  <text class="txt" x="534" y="310">2. dfs(n) 进来立刻取 digits[n] → 直接 IndexError！</text>
+  <text class="txt" x="534" y="332">3. 写在 for 外面即使不越界也会漏收前面的分支</text>
+
+  <!-- Card 3: Habit Rule -->
+  <rect class="card-blue" x="518" y="368" width="384" height="74"/>
+  <text class="blue-h" x="534" y="392">📌 铁律：所有递归 / 回溯函数统一模板顺序</text>
+  <text class="txt" x="534" y="416">第 1 行：if 到达边界: 收集/返回结果 + return</text>
+  <text class="txt" x="534" y="434">第 2 段：for 枚举选择 → 写入 path → 递归下一层</text>
+</svg>

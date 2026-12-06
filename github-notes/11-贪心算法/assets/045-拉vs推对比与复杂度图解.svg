@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 790" width="920" height="790" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="920" height="790" fill="#ffffff" rx="12"/>
+
+  <!-- Title -->
+  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">45. 跳跃游戏 II：拉（Pull）vs 推（Push）、摊还 O(n) 与贪心支配图解</text>
+  <text x="460" y="55" text-anchor="middle" font-size="12" fill="#64748b">示例数组：nums = [2, 3, 1, 1, 4]（下标 0 → 4，最少 2 步）</text>
+
+  <!-- Row 1: Pull vs Push Comparison -->
+  <!-- Left Card: Pull -->
+  <rect x="24" y="72" width="424" height="170" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="42" y="96" font-size="14" font-weight="700" fill="#b91c1c">① 拉（Pull / 填表法）— 站在终点 i 回头找</text>
+  <text x="42" y="115" font-size="11.5" fill="#7f1d1d">问：“前面 0..i-1 谁能跳到我？” 每次都要扫完前面所有格子</text>
+
+  <!-- Array boxes for Pull -->
+  <g transform="translate(52, 165)">
+    <rect x="0" y="0" width="54" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="27" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">2</text>
+    <text x="27" y="48" text-anchor="middle" font-size="10.5" fill="#64748b">j=0</text>
+
+    <rect x="74" y="0" width="54" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="101" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">3</text>
+    <text x="101" y="48" text-anchor="middle" font-size="10.5" fill="#64748b">j=1</text>
+
+    <rect x="148" y="0" width="54" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="175" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">1</text>
+    <text x="175" y="48" text-anchor="middle" font-size="10.5" fill="#64748b">j=2</text>
+
+    <rect x="222" y="0" width="54" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="249" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">1</text>
+    <text x="249" y="48" text-anchor="middle" font-size="10.5" fill="#64748b">j=3</text>
+
+    <rect x="296" y="0" width="54" height="34" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+    <text x="323" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">4</text>
+    <text x="323" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">i=4</text>
+
+    <!-- Arrows converging to i=4 -->
+    <path d="M 27 -2 Q 175 -42 315 -4" fill="none" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+    <path d="M 101 -2 Q 212 -32 318 -4" fill="none" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+    <path d="M 175 -2 Q 249 -22 320 -4" fill="none" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+    <path d="M 249 -2 Q 286 -14 322 -4" fill="none" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  </g>
+  <text x="236" y="232" text-anchor="middle" font-size="11" fill="#b91c1c">虚线=跳不到仍白查，固定跑 n(n-1)/2 次 → 严格 Θ(n²)</text>
+
+  <!-- Right Card: Push -->
+  <rect x="472" y="72" width="424" height="170" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="490" y="96" font-size="14" font-weight="700" fill="#1d4ed8">② 推（Push / 刷表法）— 站在起点 j 往外通知</text>
+  <text x="490" y="115" font-size="11.5" fill="#1e3a8a">问：“我能跳到哪一段连续区间？” 只沿有效边刷表</text>
+
+  <!-- Array boxes for Push -->
+  <g transform="translate(500, 165)">
+    <rect x="0" y="0" width="54" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="27" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">2</text>
+    <text x="27" y="48" text-anchor="middle" font-size="10.5" fill="#64748b">0</text>
+
+    <rect x="74" y="0" width="54" height="34" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="101" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">3</text>
+    <text x="101" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">j=1</text>
+
+    <rect x="148" y="0" width="54" height="34" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="175" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#1e40af">1</text>
+    <text x="175" y="48" text-anchor="middle" font-size="10.5" fill="#3b82f6">i=2</text>
+
+    <rect x="222" y="0" width="54" height="34" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="249" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#1e40af">1</text>
+    <text x="249" y="48" text-anchor="middle" font-size="10.5" fill="#3b82f6">i=3</text>
+
+    <rect x="296" y="0" width="54" height="34" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="323" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#1e40af">4</text>
+    <text x="323" y="48" text-anchor="middle" font-size="10.5" fill="#3b82f6">i=4</text>
+
+    <!-- Arrows fanning out from j=1 -->
+    <path d="M 106 -2 Q 140 -18 173 -4" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+    <path d="M 104 -2 Q 175 -28 247 -4" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+    <path d="M 101 -2 Q 212 -38 321 -4" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  </g>
+  <text x="684" y="232" text-anchor="middle" font-size="11" fill="#1d4ed8">朴素推复杂度 = 图的总边数 O(|E|)；唯一浪费：重复刷已刷过的格子</text>
+
+  <!-- Row 2: Amortized O(n) Waterline Visualization -->
+  <rect x="24" y="256" width="872" height="190" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="42" y="280" font-size="14" font-weight="700" fill="#15803d">③ 推 + 水位线 max_reach 剪枝：为什么双层循环却是严格 O(n)？</text>
+  <text x="42" y="299" font-size="11.5" fill="#166534">因为 dp[j] 单调不减 → 每个格子第一次被触达时就是全局最优，后续绝不需要再被覆盖！</text>
+
+  <g transform="translate(52, 316)">
+    <rect x="0" y="14" width="136" height="44" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="68" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">下标 0（nums=2）</text>
+    <text x="68" y="50" text-anchor="middle" font-size="11.5" fill="#334155">dp[0] = 0（起点）</text>
+
+    <rect x="156" y="14" width="146" height="44" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+    <text x="229" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">下标 1（nums=3）</text>
+    <text x="229" y="50" text-anchor="middle" font-size="11.5" fill="#15803d">dp[1] = 1</text>
+
+    <rect x="314" y="14" width="146" height="44" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+    <text x="387" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">下标 2（nums=1）</text>
+    <text x="387" y="50" text-anchor="middle" font-size="11.5" fill="#15803d">dp[2] = 1</text>
+
+    <rect x="480" y="14" width="146" height="44" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.8"/>
+    <text x="553" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">下标 3（nums=1）</text>
+    <text x="553" y="50" text-anchor="middle" font-size="11.5" fill="#1d4ed8">dp[3] = 2</text>
+
+    <rect x="638" y="14" width="166" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="721" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">下标 4（终点）</text>
+    <text x="721" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">dp[4] = 2（提前返回！）</text>
+
+    <path d="M 156 68 L 156 76 L 460 76 L 460 68" fill="none" stroke="#16a34a" stroke-width="2"/>
+    <text x="308" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">j=0 解锁 [1..2]，水位线 max_reach：0 → 2</text>
+
+    <path d="M 480 68 L 480 76 L 804 76 L 804 68" fill="none" stroke="#2563eb" stroke-width="2"/>
+    <text x="642" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">j=1 跳过已刷的 2，只解锁 [3..4]，水位线：2 → 4</text>
+
+    <rect x="0" y="102" width="804" height="22" rx="5" fill="#ffffff" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="402" y="117" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534">摊还分析核心：水位线 max_reach 只增不减 → 内层循环总执行次数严格 = n - 1，外层 ≤ n → 总时间 &lt; 2n = Θ(n)</text>
+  </g>
+
+  <!-- Row 3: NEW - Greedy Dominance / Interval Containment Proof -->
+  <rect x="24" y="460" width="872" height="206" rx="10" fill="#fefce8" stroke="#facc15" stroke-width="1.5"/>
+  <text x="42" y="484" font-size="14" font-weight="700" fill="#854d0e">④ 最关键的本质：为什么“多看一步”就能用贪心，不用 DP 记所有选择？（区间包含支配）</text>
+  <text x="42" y="503" font-size="11.5" fill="#713f12">当前这一跳已覆盖到 R（end），下一跳落回 R 以内都是白跳 → 所有候选落点的有效目标左端点完全对齐在 R！</text>
+
+  <g transform="translate(52, 518)">
+    <!-- Shaded already-covered region [pos, R] -->
+    <rect x="0" y="6" width="290" height="82" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="145" y="25" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">当前一跳已覆盖区 [pos, R]</text>
+    <text x="145" y="41" text-anchor="middle" font-size="10.5" fill="#64748b">（下一跳落回这里 = 白跳）</text>
+
+    <!-- Candidate nodes a and b inside [pos, R] -->
+    <circle cx="95" cy="66" r="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="95" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">a</text>
+
+    <circle cx="205" cy="66" r="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="205" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">b</text>
+
+    <!-- Vertical dashed line for R -->
+    <line x1="296" y1="0" x2="296" y2="94" stroke="#854d0e" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="296" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#854d0e">R = end（共同左端点）</text>
+
+    <!-- Interval for a: (R, a + nums[a]] -->
+    <rect x="302" y="10" width="498" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="551" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">落点 a 的有效目标：( R , a + nums[a] ]  — 完全包住 b！</text>
+
+    <!-- Interval for b: (R, b + nums[b]] -->
+    <rect x="302" y="50" width="318" height="32" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="461" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#c2410c">落点 b 的有效目标：( R , b + nums[b] ]  （子集，直接淘汰）</text>
+
+    <!-- Containment bracket / note -->
+    <rect x="632" y="50" width="168" height="32" rx="6" fill="#ffffff" stroke="#fde047" stroke-width="1.2"/>
+    <text x="716" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#854d0e">b 能去的，a 全都能去</text>
+
+    <!-- Summary strip -->
+    <rect x="0" y="116" width="804" height="22" rx="5" fill="#ffffff" stroke="#fde047" stroke-width="1"/>
+    <text x="402" y="131" text-anchor="middle" font-size="11.5" font-weight="600" fill="#854d0e">贪心成立条件：单标量 i+nums[i] 构成严格包含支配；若改成“带权过路费”或“离散固定步长”，包含关系打破 → 必须退回 DP</text>
+  </g>
+
+  <!-- Row 4: Evolution Chain -->
+  <rect x="24" y="680" width="872" height="90" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="703" font-size="13.5" font-weight="700" fill="#0f172a">⑤ 完整思维进化链（从你的拉 DP 一步步推到面试最优解）</text>
+
+  <g transform="translate(42, 717)">
+    <rect x="0" y="0" width="182" height="40" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+    <text x="91" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">拉 DP（Pull）</text>
+    <text x="91" y="33" text-anchor="middle" font-size="10.5" fill="#7f1d1d">时间 Θ(n²) · 空间 O(n)</text>
+
+    <line x1="186" y1="20" x2="212" y2="20" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+    <rect x="218" y="0" width="182" height="40" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+    <text x="309" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">朴素推 DP（Push）</text>
+    <text x="309" y="33" text-anchor="middle" font-size="10.5" fill="#1e3a8a">时间 O(|E|) · 最坏 O(n²)</text>
+
+    <line x1="404" y1="20" x2="430" y2="20" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+    <rect x="436" y="0" width="192" height="40" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+    <text x="532" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">推 + 水位线（显式 BFS）</text>
+    <text x="532" y="33" text-anchor="middle" font-size="10.5" fill="#166534">摊还 Θ(n) · 空间 O(n)</text>
+
+    <line x1="632" y1="20" x2="658" y2="20" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+    <rect x="664" y="0" width="172" height="40" rx="8" fill="#fefce8" stroke="#facc15" stroke-width="1.8"/>
+    <text x="750" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">贪心分层（隐式 BFS）</text>
+    <text x="750" y="33" text-anchor="middle" font-size="10.5" fill="#713f12">时间 O(n) · 空间 O(1)</text>
+  </g>
+</svg>

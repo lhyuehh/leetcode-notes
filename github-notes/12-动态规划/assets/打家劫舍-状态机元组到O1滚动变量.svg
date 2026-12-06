@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; fill: #475569; text-anchor: middle; }
+      .card-teal { fill: #f0fdfa; stroke: #2dd4bf; stroke-width: 1.6; rx: 12; }
+      .card-blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 1.6; rx: 12; }
+      .h-teal { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #0f766e; }
+      .h-blue { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #1d4ed8; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.2px; font-weight: 600; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.2px; fill: #334155; }
+      .bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .bar { fill: #0f172a; rx: 8; }
+      .w-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 600; fill: #f8fafc; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="440"/>
+  <text class="title" x="470" y="34">198. 打家劫舍：状态机元组 (stolen, unstolen) → O(1) 滚动变量</text>
+  <text class="sub" x="470" y="56">把 337. 打家劫舍 III 的树形状态机直接降维到数组：单链无分支，无需 @cache 即是 O(n)</text>
+
+  <!-- Left Panel: State Machine Recursion -->
+  <rect class="card-teal" x="20" y="76" width="435" height="294"/>
+  <text class="h-teal" x="38" y="106">解法一：状态机递归（我的 AC 思路）</text>
+  <text class="txt" x="38" y="128">dfs(i) 一次性返回两个状态：(偷 i 最大值, 不偷 i 最大值)</text>
+
+  <text class="code" x="38" y="160">def dfs(i):</text>
+  <text class="code" x="38" y="182">    if i == len(nums):     # 边界放最前（空数组也兜底）</text>
+  <text class="code" x="38" y="204">        return 0, 0</text>
+  <text class="code" x="38" y="228">    stolen, unstolen = dfs(i + 1)</text>
+  <text class="code" x="38" y="252">    return nums[i] + unstolen, max(stolen, unstolen)</text>
+
+  <text class="bold" x="38" y="294">为什么不加 @cache 也是 O(n)？</text>
+  <text class="txt" x="38" y="318">• 每个 dfs(i) 只调 1 次 dfs(i + 1)，呈单链无重叠分支</text>
+  <text class="txt" x="38" y="342">• 空间：O(n) 递归调用栈</text>
+
+  <!-- Arrow -->
+  <line x1="462" y1="220" x2="486" y2="220" stroke="#0f766e" stroke-width="2.8" marker-end="url(#arrow-teal)"/>
+
+  <!-- Right Panel: O(1) Rolling Variables -->
+  <rect class="card-blue" x="492" y="76" width="428" height="294"/>
+  <text class="h-blue" x="510" y="106">解法二：1 比 1 压成 O(1) 滚动变量（面试最优）</text>
+  <text class="txt" x="510" y="128">转移式完全不变，只是把递归栈换成两个变量滚动更新</text>
+
+  <text class="code" x="510" y="164">stolen = unstolen = 0</text>
+  <text class="code" x="510" y="188">for x in nums:</text>
+  <text class="code" x="510" y="212">    stolen, unstolen = unstolen + x, max(stolen, unstolen)</text>
+  <text class="code" x="510" y="238">return max(stolen, unstolen)</text>
+
+  <text class="bold" x="510" y="294">为什么更稳？</text>
+  <text class="txt" x="510" y="318">• 空间从 O(n) 降到 O(1)，且不怕大数组触发爆栈</text>
+  <text class="txt" x="510" y="342">• 与传统 f0, f1 写法等价：unstolen=f1, stolen=f0+x</text>
+
+  <!-- Bottom Bar -->
+  <rect class="bar" x="20" y="388" width="900" height="36"/>
+  <text class="w-txt" x="470" y="411">打家劫舍三兄弟打通：198（线性）→ 213（环形拆 nums[:-1] 与 nums[1:]）→ 337（二叉树返回 (rob, not_rob)）</text>
+</svg>

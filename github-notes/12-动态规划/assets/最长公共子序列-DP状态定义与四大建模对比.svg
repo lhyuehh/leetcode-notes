@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" width="920" height="450" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="920" height="450" fill="#FAFAFC" rx="12"/>
+  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1E293B">1143. 最长公共子序列：DP 状态定义、max 转移与连续问题对比</text>
+
+  <!-- 顶部状态定义框 -->
+  <rect x="24" y="52" width="872" height="58" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="42" y="76" font-size="13.5" font-weight="bold" fill="#1D4ED8">状态定义（关键！不是“以 i-1, j-1 结尾”，而是“前 i 个与前 j 个”）：</text>
+  <text x="42" y="98" font-size="12.5" fill="#1E3A8A">dp[i][j] = text1[:i]（前 i 个字符）与 text2[:j]（前 j 个字符）的最长公共子序列长度（第 0 行/列表示空串 ""，全为 0）</text>
+
+  <!-- 中左：相等转移 -->
+  <rect x="24" y="126" width="424" height="122" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+  <rect x="24" y="126" width="424" height="32" rx="10" fill="#ECFDF5"/>
+  <text x="236" y="147" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#047857">情况一：text1[i-1] == text2[j-1]（末尾配对成功）</text>
+  <text x="42" y="182" font-size="12.5" fill="#334155">• 两个字符同时选进公共子序列末尾，贡献 +1</text>
+  <text x="42" y="206" font-size="13" font-weight="bold" fill="#065F46">dp[i][j] = dp[i-1][j-1] + 1</text>
+  <text x="42" y="230" font-size="12" fill="#64748B">（从左上角斜着继承并 +1）</text>
+
+  <!-- 中右：不等转移 max -->
+  <rect x="472" y="126" width="424" height="122" rx="10" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.8"/>
+  <rect x="472" y="126" width="424" height="32" rx="10" fill="#F5F3FF"/>
+  <text x="684" y="147" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#6D28D9">情况二：text1[i-1] != text2[j-1]（为什么用 max？）</text>
+  <text x="490" y="182" font-size="12.5" fill="#334155">• 它俩不可能同时留到最后，至少要舍弃一个：</text>
+  <text x="490" y="206" font-size="13" font-weight="bold" fill="#5B21B6">dp[i][j] = max(dp[i-1][j], dp[i][j-1])</text>
+  <text x="490" y="230" font-size="12" fill="#64748B">（舍弃 text1[i-1] 看上边，舍弃 text2[j-1] 看左边，取大值继承）</text>
+
+  <!-- 底部：不连续 vs 连续 建模大一统 -->
+  <rect x="24" y="266" width="872" height="166" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.8"/>
+  <rect x="24" y="266" width="872" height="32" rx="10" fill="#FFFBEB"/>
+  <text x="460" y="287" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#B45309">DP 建模大一统：不连续（1143） vs 必须连续（公共子串 &amp; 5. 最长回文子串）</text>
+
+  <text x="42" y="322" font-size="12.5" font-weight="bold" fill="#1D4ED8">1. 不连续（1143 最长公共子序列）：</text>
+  <text x="278" y="322" font-size="12.5" fill="#334155">定义“前 i, j 个”（可跳过） → 不等时用 max 继承历史 → 返回右下角 dp[m][n]</text>
+
+  <text x="42" y="352" font-size="12.5" font-weight="bold" fill="#047857">2. 连续双串（最长公共子串）：</text>
+  <text x="278" y="352" font-size="12.5" fill="#334155">定义“必须以 i-1, j-1 结尾” → 不等时直接清零 0 → 边填边取全局 max</text>
+
+  <text x="42" y="382" font-size="12.5" font-weight="bold" fill="#B91C1C">3. 连续单串（5. 最长回文子串）：</text>
+  <text x="278" y="382" font-size="12.5" fill="#334155">定义 dp[i][j] = s[i..j] 整段是否回文 → s[i]!=s[j] 直接 False → 取最长区间</text>
+
+  <text x="42" y="414" font-size="12" font-weight="bold" fill="#92400E">口诀：求最值分支二选一用 max/min；求方案数用 +；求可行性/连续回文用 or/and；连续问题断掉直接清零！</text>
+</svg>

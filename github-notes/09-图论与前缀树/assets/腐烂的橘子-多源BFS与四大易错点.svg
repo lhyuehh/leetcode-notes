@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 450" width="940" height="450">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; fill: #475569; text-anchor: middle; }
+      .card-teal { fill: #f0fdfa; stroke: #2dd4bf; stroke-width: 1.6; rx: 12; }
+      .card-coral { fill: #fff7ed; stroke: #fb923c; stroke-width: 1.6; rx: 12; }
+      .h-teal { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #0f766e; }
+      .h-coral { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #c2410c; }
+      .cell-2 { fill: #fb923c; stroke: #9a3412; stroke-width: 1.8; rx: 6; }
+      .cell-1 { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+      .cell-0 { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; rx: 6; }
+      .c-txt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .c-txt-w { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.2px; fill: #334155; }
+      .bold-bad { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.3px; font-weight: 700; fill: #b91c1c; }
+      .bar { fill: #0f172a; rx: 8; }
+      .w-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 600; fill: #f8fafc; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="450"/>
+  <text class="title" x="470" y="34">994. 腐烂的橘子：多源 BFS（与 102 层序遍历 / 199 右视图同款引擎）</text>
+  <text class="sub" x="470" y="56">第 0 分钟把所有初始烂橘子全塞进 queue，之后“while 管分钟 + for 锁层人数”与二叉树 BFS 完全一致！</text>
+
+  <!-- Left Panel: Multi-source Grid + BFS Skeleton -->
+  <rect class="card-teal" x="20" y="76" width="440" height="304"/>
+  <text class="h-teal" x="38" y="106">多源 BFS：多个起点同时入队，按层扩散</text>
+
+  <!-- 3x3 Grid -->
+  <rect class="cell-2" x="44" y="126" width="42" height="42"/><text class="c-txt-w" x="65" y="147">2</text>
+  <rect class="cell-1" x="92" y="126" width="42" height="42"/><text class="c-txt" x="113" y="147">1</text>
+  <rect class="cell-0" x="140" y="126" width="42" height="42"/><text class="c-txt" x="161" y="147">0</text>
+  <rect class="cell-1" x="44" y="174" width="42" height="42"/><text class="c-txt" x="65" y="195">1</text>
+  <rect class="cell-1" x="92" y="174" width="42" height="42"/><text class="c-txt" x="113" y="195">1</text>
+  <rect class="cell-0" x="140" y="174" width="42" height="42"/><text class="c-txt" x="161" y="195">0</text>
+  <rect class="cell-0" x="44" y="222" width="42" height="42"/><text class="c-txt" x="65" y="243">0</text>
+  <rect class="cell-1" x="92" y="222" width="42" height="42"/><text class="c-txt" x="113" y="243">1</text>
+  <rect class="cell-2" x="140" y="222" width="42" height="42"/><text class="c-txt-w" x="161" y="243">2</text>
+
+  <text class="txt" x="202" y="142">• 所有 2 在第 0 分钟</text>
+  <text class="txt" x="202" y="162">  同时入队（多源起点）</text>
+  <text class="txt" x="202" y="192">• fresh 统计 1 的个数</text>
+  <text class="txt" x="202" y="222">• 感染后原地改成 2，</text>
+  <text class="txt" x="202" y="242">  直接充当 visited 去重！</text>
+
+  <text class="code" x="38" y="294">while queue and fresh &gt; 0:   # fresh==0 立刻停，不多加 1 分钟</text>
+  <text class="code" x="38" y="316">    time += 1                # 整层算 1 分钟（放 for 外面！）</text>
+  <text class="code" x="38" y="338">    for _ in range(len(queue)):  # 锁死当前分钟人数</text>
+  <text class="code" x="38" y="360">        ...</text>
+
+  <!-- Right Panel: Pitfalls -->
+  <rect class="card-coral" x="480" y="76" width="440" height="304"/>
+  <text class="h-coral" x="498" y="106">我最初写这题踩的 4 个坑（避坑复盘）</text>
+
+  <text class="bold-bad" x="498" y="140">1. ❌ 纠结“很多个 2 同时扩散不知道从哪开始”</text>
+  <text class="txt" x="498" y="162">→ 全部一起塞进 queue 就行，第一层 for 会把它们同一分钟弹完</text>
+
+  <text class="bold-bad" x="498" y="196">2. ❌ 少了外层 while，且把 time += 1 放进了 for 里面</text>
+  <text class="txt" x="498" y="218">→ 必须 while 管换分钟（+1）、for 管同分钟齐扩散，且加 fresh &gt; 0</text>
+
+  <text class="bold-bad" x="498" y="252">3. ❌ 越界判断写成 &lt;= m 和 &lt;= n</text>
+  <text class="txt" x="498" y="274">→ 合法下标是 0 ~ m-1 和 0 ~ n-1，必须严格 0 &lt;= nx &lt; m</text>
+
+  <text class="bold-bad" x="498" y="308">4. ❌ 判断和修改新橘子时误写了旧变量 grid[i][j]</text>
+  <text class="txt" x="498" y="330">→ 必须用新坐标 nx = x+dx, ny = y+dy，改 grid[nx][ny] = 2</text>
+  <text class="txt" x="498" y="356">→ 若手动存 queuelength，记得每轮 while 末尾刷新 queuelength</text>
+
+  <!-- Bottom Bar -->
+  <rect class="bar" x="20" y="396" width="900" height="36"/>
+  <text class="w-txt" x="470" y="419">横向串联：二叉树 BFS（102 层序 / 199 右视图）= 单源按层扩；网格最短步数（994 腐烂橘子）= 多源按层扩！</text>
+</svg>

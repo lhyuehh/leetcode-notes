@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" width="920" height="450" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="920" height="450" fill="#FAFAFC" rx="12"/>
+  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1E293B">005. 最长回文子串 vs 516. 最长回文子序列：上三角填表与两大分支</text>
+
+  <!-- 左侧：上三角矩阵 -->
+  <rect x="24" y="54" width="400" height="300" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="224" y="78" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#334155">上三角填表方向（i 倒序、j 正序）</text>
+
+  <!-- 4x4 矩阵 -->
+  <text x="72" y="132" font-size="12" fill="#64748B">i=0</text>
+  <text x="72" y="182" font-size="12" fill="#64748B">i=1</text>
+  <text x="72" y="232" font-size="12" fill="#64748B">i=2</text>
+  <text x="72" y="282" font-size="12" fill="#64748B">i=3</text>
+
+  <text x="128" y="102" text-anchor="middle" font-size="12" fill="#64748B">j=0</text>
+  <text x="186" y="102" text-anchor="middle" font-size="12" fill="#64748B">j=1</text>
+  <text x="244" y="102" text-anchor="middle" font-size="12" fill="#64748B">j=2</text>
+  <text x="302" y="102" text-anchor="middle" font-size="12" fill="#64748B">j=3</text>
+
+  <!-- Row 0 -->
+  <rect x="102" y="108" width="54" height="44" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="129" y="135" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803D">1</text>
+  <rect x="158" y="108" width="54" height="44" fill="#DBEAFE" stroke="#3B82F6"/>
+  <rect x="214" y="108" width="54" height="44" fill="#DBEAFE" stroke="#3B82F6"/>
+  <rect x="270" y="108" width="54" height="44" fill="#DBEAFE" stroke="#3B82F6"/>
+  <text x="297" y="135" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1D4ED8">(i, j)</text>
+
+  <!-- Row 1 -->
+  <rect x="102" y="156" width="54" height="44" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="158" y="156" width="54" height="44" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="185" y="183" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803D">1</text>
+  <rect x="214" y="156" width="54" height="44" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="241" y="183" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#B45309">i+1,j-1</text>
+  <rect x="270" y="156" width="54" height="44" fill="#DBEAFE" stroke="#3B82F6"/>
+
+  <!-- Row 2 -->
+  <rect x="102" y="204" width="54" height="44" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="158" y="204" width="54" height="44" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="214" y="204" width="54" height="44" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="241" y="231" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803D">1</text>
+  <rect x="270" y="204" width="54" height="44" fill="#DBEAFE" stroke="#3B82F6"/>
+
+  <!-- Row 3 -->
+  <rect x="102" y="252" width="54" height="44" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="129" y="278" text-anchor="middle" font-size="11" fill="#94A3B8">无效</text>
+  <rect x="158" y="252" width="54" height="44" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="185" y="278" text-anchor="middle" font-size="11" fill="#94A3B8">i &gt; j</text>
+  <rect x="214" y="252" width="54" height="44" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="270" y="252" width="54" height="44" fill="#DCFCE7" stroke="#22C55E" stroke-width="2"/>
+  <text x="297" y="278" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803D">起点 1</text>
+
+  <!-- 箭头 -->
+  <line x1="248" y1="162" x2="288" y2="140" stroke="#EA580C" stroke-width="2.5"/>
+  <line x1="346" y1="290" x2="346" y2="118" stroke="#334155" stroke-width="2"/>
+  <polygon points="346,112 341,122 351,122" fill="#334155"/>
+  <text x="360" y="208" font-size="11.5" font-weight="bold" fill="#334155">i 倒序</text>
+  <text x="214" y="330" text-anchor="middle" font-size="12" fill="#475569">j 从 i+1 往右正序（先算左下角，再算右上角）</text>
+
+  <!-- 右上：005 连续回文子串 -->
+  <rect x="444" y="54" width="452" height="142" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+  <rect x="444" y="54" width="452" height="32" rx="10" fill="#ECFDF5"/>
+  <text x="670" y="75" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#047857">005. 最长回文子串（必须连续）</text>
+  <text x="462" y="108" font-size="12.5" fill="#065F46">• s[i] == s[j]：必须 j-i==1 或 dp[i+1][j-1] &gt; 0 才能 +2！</text>
+  <text x="462" y="132" font-size="12.5" fill="#065F46">• s[i] != s[j]：直接保持 0（连续断掉，绝不用 max 继承！）</text>
+  <text x="462" y="156" font-size="12.5" font-weight="bold" fill="#047857">• 答案：边填表边更新 start, ans → s[start : start+ans]</text>
+  <text x="462" y="180" font-size="11.5" fill="#64748B">避坑：不能用 s 与 s[::-1] 公共子串（反例 "aacabdkacaa"）</text>
+
+  <!-- 右下：516 不连续回文子序列 -->
+  <rect x="444" y="212" width="452" height="142" rx="10" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>
+  <rect x="444" y="212" width="452" height="32" rx="10" fill="#F5F3FF"/>
+  <text x="670" y="233" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#6D28D9">516. 最长回文子序列（可不连续）</text>
+  <text x="462" y="266" font-size="12.5" fill="#4C1D95">• s[i] == s[j]：直接 f[i+1][j-1] + 2（中间非回文也能跳过）</text>
+  <text x="462" y="290" font-size="12.5" fill="#4C1D95">• s[i] != s[j]：max(f[i+1][j], f[i][j-1]) 继承历史最优</text>
+  <text x="462" y="314" font-size="12.5" font-weight="bold" fill="#6D28D9">• 答案：直接返回右上角 f[0][n - 1]</text>
+  <text x="462" y="338" font-size="11.5" fill="#64748B">与 1143 LCS 同款套路：不连续就用 max 把历史兜住</text>
+
+  <!-- 底部对比总结 -->
+  <rect x="24" y="370" width="872" height="62" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="42" y="394" font-size="13" font-weight="bold" fill="#B91C1C">做题最容易混的两处思维陷阱：</text>
+  <text x="42" y="418" font-size="12" fill="#7F1D1D">① 把 516 的 max(...) 和无脑 +2 写进第 5 题（在 "abca" 错判成 2）  |  ② 第 5 题用 s 与 s[::-1] 公共子串且 j 从 0 开始（在 "ac" 错判成 "ac"）</text>
+</svg>

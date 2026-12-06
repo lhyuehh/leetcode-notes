@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" width="940" height="460">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; fill: #475569; text-anchor: middle; }
+      .card-teal { fill: #f0fdfa; stroke: #2dd4bf; stroke-width: 1.6; rx: 12; }
+      .card-blue { fill: #eff6ff; stroke: #60a5fa; stroke-width: 1.6; rx: 12; }
+      .card-coral { fill: #fff7ed; stroke: #fb923c; stroke-width: 1.6; rx: 12; }
+      .card-navy { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.6; rx: 12; }
+      .h-teal { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #0f766e; }
+      .h-blue { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; fill: #1d4ed8; }
+      .h-coral { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14.5px; font-weight: 700; fill: #c2410c; }
+      .h-navy { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.2px; fill: #334155; }
+      .bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="460"/>
+  <text class="title" x="470" y="34">回溯算法核心全景：两大思路（选或不选 / 枚举下一个）与状态恢复</text>
+  <text class="sub" x="470" y="56">境界：先写普通递归（复制状态）理解分支，再机械改成显式回溯（共享状态 + 撤销）省空间</text>
+
+  <!-- Top Left: 选或不选 -->
+  <rect class="card-teal" x="20" y="76" width="440" height="196"/>
+  <text class="h-teal" x="38" y="106">思路一：选或不选（输入视角 · 二叉决策）</text>
+  <text class="txt" x="38" y="128">站在当前元素 i 面前，决定“选它”还是“不选它”</text>
+  <text class="code" x="38" y="156">if i == n: ans.append(path.copy()); return</text>
+  <text class="code" x="38" y="180">path.append(nums[i])   # 选 nums[i]</text>
+  <text class="code" x="38" y="200">dfs(i + 1)</text>
+  <text class="code" x="38" y="220">path.pop()             # 恢复现场</text>
+  <text class="code" x="38" y="240">dfs(i + 1)             # 不选（紧接着调 dfs！）</text>
+  <text class="bold" x="38" y="262">代表题：78 子集 · 17 字母组合（定长覆盖）· 0/1 背包母体</text>
+
+  <!-- Top Right: 枚举下一个 -->
+  <rect class="card-blue" x="480" y="76" width="440" height="196"/>
+  <text class="h-blue" x="498" y="106">思路二：枚举下一个选谁（答案视角 · 多叉循环）</text>
+  <text class="txt" x="498" y="128">用 for 循环决定“下一格选哪个”，退回后由 for 自动切下一个</text>
+  <text class="code" x="498" y="156">ans.append(path.copy())  # 子集每层收集；排列 len==n 收集</text>
+  <text class="code" x="498" y="180">for j in range(start, n):   # 排列从 0 枚举 + used[j]</text>
+  <text class="code" x="498" y="200">    path.append(nums[j])</text>
+  <text class="code" x="498" y="220">    dfs(j + 1)              # 可重复选(39)传 j</text>
+  <text class="code" x="498" y="240">    path.pop()              # 恢复现场（后面无 dfs，for 自动继续）</text>
+  <text class="bold" x="498" y="262">代表题：78 子集 · 131 分割回文串 · 39 组合总和 · 46 全排列</text>
+
+  <!-- Bottom Left: 显式 vs 隐式 -->
+  <rect class="card-coral" x="20" y="290" width="440" height="152"/>
+  <text class="h-coral" x="38" y="318">普通递归（隐式状态）vs 显式回溯（共享 + 撤销）</text>
+  <text class="txt" x="38" y="344">• 隐式复制：dfs(path + [x], remain[:i]+remain[i+1:])</text>
+  <text class="txt" x="38" y="366">  无需 pop()，但活动栈帧可能占 O(n²) 空间</text>
+  <text class="txt" x="38" y="392">• 显式回溯：make(x) → dfs() → undo(x)（pop / used=False）</text>
+  <text class="txt" x="38" y="414">  复用同一份状态，空间降为 O(n)，但收集时必写 path.copy()</text>
+
+  <!-- Bottom Right: Why pop doesn't always follow dfs -->
+  <rect class="card-navy" x="480" y="290" width="440" height="152"/>
+  <text class="h-navy" x="498" y="318">高频疑惑：为什么撤销（pop / -=）后不一定紧接着调 dfs？</text>
+  <text class="txt" x="498" y="344">• 撤销的唯一目的：让其他分支不受当前分支污染</text>
+  <text class="txt" x="498" y="366">• 撤销后调不调 dfs，取决于当前层还有没有别的选择：</text>
+  <text class="txt" x="498" y="390">  - 子集“选或不选”：pop 后还要走“不选”分支 → 紧接着 dfs</text>
+  <text class="txt" x="498" y="414">  - for 循环枚举 / 路径总和(437)：for 自动换下一个或直接退栈</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="920" height="430" fill="#FAFAFC" rx="12"/>
+  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1E293B">105. 从前序与中序构造二叉树：前序定根 + 中序劈半 + 数人数切前序</text>
+
+  <!-- 前序数组 -->
+  <text x="42" y="96" font-size="14" font-weight="bold" fill="#334155">前序 preorder</text>
+  <text x="42" y="116" font-size="11.5" fill="#64748B">[ 根 | 左 | 右 ]</text>
+
+  <rect x="175" y="70" width="110" height="50" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="230" y="102" text-anchor="middle" font-size="18" font-weight="bold" fill="#B45309">3</text>
+  <text x="230" y="140" text-anchor="middle" font-size="12" font-weight="bold" fill="#B45309">根 = preorder[0]</text>
+
+  <rect x="295" y="70" width="110" height="50" rx="8" fill="#DCFCE7" stroke="#10B981" stroke-width="2"/>
+  <text x="350" y="102" text-anchor="middle" font-size="18" font-weight="bold" fill="#047857">9</text>
+  <text x="350" y="140" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857">左子树 (1个)</text>
+  <text x="350" y="157" text-anchor="middle" font-size="11" fill="#065F46">[1 : 1+left_size]</text>
+
+  <rect x="415" y="70" width="110" height="50" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
+  <text x="470" y="102" text-anchor="middle" font-size="18" font-weight="bold" fill="#1D4ED8">20</text>
+  <rect x="530" y="70" width="110" height="50" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
+  <text x="585" y="102" text-anchor="middle" font-size="18" font-weight="bold" fill="#1D4ED8">15</text>
+  <rect x="645" y="70" width="110" height="50" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
+  <text x="700" y="102" text-anchor="middle" font-size="18" font-weight="bold" fill="#1D4ED8">7</text>
+  <text x="585" y="140" text-anchor="middle" font-size="12" font-weight="bold" fill="#1D4ED8">右子树 (剩下全部)</text>
+  <text x="585" y="157" text-anchor="middle" font-size="11" fill="#1E40AF">[1+left_size :]</text>
+
+  <!-- 中序数组 -->
+  <text x="42" y="232" font-size="14" font-weight="bold" fill="#334155">中序 inorder</text>
+  <text x="42" y="252" font-size="11.5" fill="#64748B">[ 左 | 根 | 右 ]</text>
+
+  <rect x="175" y="206" width="110" height="50" rx="8" fill="#DCFCE7" stroke="#10B981" stroke-width="2"/>
+  <text x="230" y="238" text-anchor="middle" font-size="18" font-weight="bold" fill="#047857">9</text>
+  <text x="230" y="276" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857">左子树 ([:idx])</text>
+  <text x="230" y="293" text-anchor="middle" font-size="11" fill="#065F46">left_size = 1 个</text>
+
+  <rect x="295" y="206" width="110" height="50" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="350" y="238" text-anchor="middle" font-size="18" font-weight="bold" fill="#B45309">3</text>
+  <text x="350" y="276" text-anchor="middle" font-size="12" font-weight="bold" fill="#B45309">根的位置 idx = 1</text>
+
+  <rect x="415" y="206" width="110" height="50" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
+  <text x="470" y="238" text-anchor="middle" font-size="18" font-weight="bold" fill="#1D4ED8">15</text>
+  <rect x="530" y="206" width="110" height="50" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
+  <text x="585" y="238" text-anchor="middle" font-size="18" font-weight="bold" fill="#1D4ED8">20</text>
+  <rect x="645" y="206" width="110" height="50" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
+  <text x="700" y="238" text-anchor="middle" font-size="18" font-weight="bold" fill="#1D4ED8">7</text>
+  <text x="585" y="276" text-anchor="middle" font-size="12" font-weight="bold" fill="#1D4ED8">右子树 ([idx+1 :])</text>
+
+  <!-- 连接箭头 -->
+  <path d="M 230 120 C 260 165, 320 165, 350 204" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5,3"/>
+
+  <!-- 底部三步总结 -->
+  <rect x="24" y="324" width="872" height="86" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="42" y="350" font-size="13.5" font-weight="bold" fill="#1E40AF">破题三步口诀（为什么不看后序，只用前序+中序就够了？）</text>
+  <text x="42" y="376" font-size="12.5" fill="#1E3A8A">① 前序第 0 位永远是根（3） →  ② 中序找到 3 的位置 idx=1，劈出左子树有 left_size=1 人  →  ③ 前序紧跟根后数 1 人归左，剩下全归右，递归！</text>
+  <text x="42" y="398" font-size="12" fill="#475569">进阶优化：用哈希表存 inorder 下标 + 传左右闭区间下标，注意此时左子树人数必须是 left_size = idx - in_l（不能直接用 idx）！</text>
+</svg>

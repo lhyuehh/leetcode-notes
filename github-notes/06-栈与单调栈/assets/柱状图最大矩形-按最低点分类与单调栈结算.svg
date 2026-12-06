@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 390" width="840" height="390">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3c4043" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1a73e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#d93025" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="840" height="390" rx="16" fill="#ffffff" stroke="#dadce0" stroke-width="1"/>
+
+  <text x="36" y="38" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#202124">84. 柱状图中最大的矩形：按“最低点”分类与单调递增栈结算瞬间</text>
+  <text x="36" y="60" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#5f6368">数组加前后哨兵：[0, 2, 1, 5, 6, 2, 3, 0]（索引 0 ~ 7）</text>
+
+  <!-- Baseline -->
+  <line x1="42" y1="300" x2="528" y2="300" stroke="#3c4043" stroke-width="1.6"/>
+
+  <!-- Bars: unit height = 28px, bar width = 44px, step = 58px, start x = 56 -->
+  <!-- i=0, h=0 -->
+  <text x="78" y="292" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#5f6368">0</text>
+  <text x="78" y="320" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#5f6368">0</text>
+
+  <!-- i=1, h=2 (56px) -->
+  <rect x="114" y="244" width="44" height="56" rx="3" fill="#f1f3f4" stroke="#bdc1c6" stroke-width="1"/>
+  <text x="136" y="236" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#3c4043">2</text>
+  <text x="136" y="320" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#5f6368">1</text>
+
+  <!-- i=2, h=1 (28px) Left boundary L -->
+  <rect x="172" y="272" width="44" height="28" rx="3" fill="#80868b" stroke="#3c4043" stroke-width="1.2"/>
+  <text x="194" y="264" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="600" fill="#202124">1</text>
+  <text x="194" y="320" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600" fill="#202124">2</text>
+
+  <!-- i=3, h=5 (140px) mid -->
+  <rect x="230" y="160" width="44" height="140" rx="3" fill="#4285f4" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="252" y="150" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">5</text>
+  <text x="252" y="320" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600" fill="#1a73e8">3</text>
+
+  <!-- i=4, h=6 (168px) -->
+  <rect x="288" y="132" width="44" height="168" rx="3" fill="#d2e3fc" stroke="#8ab4f8" stroke-width="1.2"/>
+  <text x="310" y="122" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#1a73e8">6</text>
+  <text x="310" y="320" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#5f6368">4</text>
+
+  <!-- Highlighted rectangle 5 x 2 = 10 covering i=3 and i=4 -->
+  <rect x="230" y="160" width="102" height="140" fill="#4285f4" fill-opacity="0.22" stroke="#1a73e8" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <rect x="235" y="218" width="92" height="26" rx="6" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="281" y="235" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#174ea6">面积 5×2=10</text>
+
+  <!-- i=5, h=2 (56px) Right boundary R -->
+  <rect x="346" y="244" width="44" height="56" rx="3" fill="#ea4335" stroke="#c5221f" stroke-width="1.3"/>
+  <text x="368" y="236" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13.5" font-weight="700" fill="#c5221f">2</text>
+  <text x="368" y="320" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600" fill="#c5221f">5</text>
+
+  <!-- i=6, h=3 (84px) -->
+  <rect x="404" y="216" width="44" height="84" rx="3" fill="#f1f3f4" stroke="#bdc1c6" stroke-width="1"/>
+  <text x="426" y="208" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#3c4043">3</text>
+  <text x="426" y="320" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#5f6368">6</text>
+
+  <!-- i=7, h=0 -->
+  <text x="484" y="292" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#5f6368">0</text>
+  <text x="484" y="320" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#5f6368">7</text>
+
+  <!-- Callout arrows -->
+  <!-- L=2 -->
+  <text x="122" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#3c4043">L = 新栈顶 (索引 2)</text>
+  <text x="122" y="193" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" fill="#5f6368">左边界矮墙</text>
+  <line x1="150" y1="202" x2="184" y2="255" stroke="#3c4043" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+
+  <!-- mid=3 -->
+  <text x="180" y="98" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#1a73e8">mid = 弹出栈顶 (高度 5)</text>
+  <text x="180" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" fill="#5f6368">“高度=5”这一类已封顶</text>
+  <line x1="210" y1="122" x2="242" y2="142" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <!-- R=5 -->
+  <text x="436" y="160" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#c5221f">R = 当前 i (索引 5)</text>
+  <text x="436" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" fill="#5f6368">更矮，挡住 5 继续右扩</text>
+  <line x1="406" y1="184" x2="376" y2="222" stroke="#d93025" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+  <!-- Bottom note left -->
+  <rect x="42" y="336" width="486" height="34" rx="8" fill="#f8f9fa" stroke="#e8eaed" stroke-width="1"/>
+  <text x="285" y="357" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" fill="#3c4043">宽度 = R - L - 1 = 5 - 2 - 1 = 2    |    面积 = heights[mid] × 宽度 = 5 × 2 = 10</text>
+
+  <!-- Vertical divider -->
+  <line x1="552" y1="74" x2="552" y2="368" stroke="#e8eaed" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Right Panel: Stack & Classification Insight -->
+  <text x="576" y="96" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14.5" font-weight="600" fill="#202124">弹出 5 后，栈内剩余（存索引）</text>
+
+  <path d="M 610 114 L 610 206 L 706 206 L 706 114" fill="none" stroke="#5f6368" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="618" y="130" width="80" height="30" rx="6" fill="#e8eaed" stroke="#5f6368" stroke-width="1.2"/>
+  <text x="658" y="150" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13.5" font-weight="600" fill="#202124">索引 2</text>
+  <text x="720" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#3c4043">高 1（新栈顶 L）</text>
+
+  <rect x="618" y="168" width="80" height="30" rx="6" fill="#f1f3f4" stroke="#bdc1c6" stroke-width="1"/>
+  <text x="658" y="188" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13.5" fill="#5f6368">索引 0</text>
+  <text x="720" y="188" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#5f6368">高 0（前哨兵）</text>
+
+  <!-- Insight box -->
+  <rect x="574" y="226" width="240" height="144" rx="10" fill="#e8f0fe" stroke="#8ab4f8" stroke-width="1"/>
+  <text x="588" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="600" fill="#174ea6">核心顿悟：按最低点分类</text>
+  <text x="588" y="274" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#202124">• 碰到更矮的 2 ≠ 面积一定变小</text>
+  <text x="588" y="295" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#202124">• 而是“高度=5”这一类已封顶</text>
+  <text x="588" y="316" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#202124">• 更宽的“高度=2”留给 2 出栈算</text>
+  <text x="588" y="337" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#174ea6">• 所有类别由 max_area 动态打擂台</text>
+  <text x="588" y="357" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" fill="#5f6368">→ 必须加后哨兵 0 逼出所有类！</text>
+</svg>

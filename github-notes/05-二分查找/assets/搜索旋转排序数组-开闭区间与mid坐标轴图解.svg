@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" width="920" height="450" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="920" height="450" fill="#FAFAFC" rx="12"/>
+  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1E293B">033. 搜索旋转排序数组：坐标轴开闭区间 &amp; mid 加一减一全解</text>
+
+  <!-- 坐标轴上方说明 -->
+  <text x="225" y="72" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#047857">left 还没查过 → 闭区间 &lt;=</text>
+  <text x="225" y="90" text-anchor="middle" font-size="12" fill="#065F46">[left, mid - 1]</text>
+
+  <text x="460" y="72" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#475569">mid 已提前查过 != target</text>
+  <text x="460" y="90" text-anchor="middle" font-size="12" fill="#64748B">用它判有序，然后开区间剔除！</text>
+
+  <text x="695" y="72" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1D4ED8">right 还没查过 → 闭区间 &lt;=</text>
+  <text x="695" y="90" text-anchor="middle" font-size="12" fill="#1E40AF">[mid + 1, right]</text>
+
+  <!-- 括号 -->
+  <path d="M 90 112 L 90 102 L 385 102 L 385 112" fill="none" stroke="#10B981" stroke-width="2"/>
+  <text x="460" y="114" text-anchor="middle" font-size="16" font-weight="bold" fill="#94A3B8">✕</text>
+  <path d="M 535 112 L 535 102 L 830 102 L 830 112" fill="none" stroke="#3B82F6" stroke-width="2"/>
+
+  <!-- 7 个数组格子 -->
+  <rect x="90" y="122" width="98" height="48" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="139" y="152" text-anchor="middle" font-size="17" font-weight="bold" fill="#065F46">4</text>
+  <rect x="188" y="122" width="98" height="48" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="237" y="152" text-anchor="middle" font-size="17" font-weight="bold" fill="#065F46">5</text>
+  <rect x="286" y="122" width="98" height="48" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="335" y="152" text-anchor="middle" font-size="17" font-weight="bold" fill="#065F46">6</text>
+
+  <rect x="411" y="122" width="98" height="48" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+  <text x="460" y="152" text-anchor="middle" font-size="17" font-weight="bold" fill="#334155">7</text>
+
+  <rect x="536" y="122" width="98" height="48" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="585" y="152" text-anchor="middle" font-size="17" font-weight="bold" fill="#1E40AF">0</text>
+  <rect x="634" y="122" width="98" height="48" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="683" y="152" text-anchor="middle" font-size="17" font-weight="bold" fill="#1E40AF">1</text>
+  <rect x="732" y="122" width="98" height="48" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="781" y="152" text-anchor="middle" font-size="17" font-weight="bold" fill="#1E40AF">2</text>
+
+  <!-- 下标与指针 -->
+  <text x="139" y="190" text-anchor="middle" font-size="12" fill="#64748B">0</text>
+  <text x="237" y="190" text-anchor="middle" font-size="12" fill="#64748B">1</text>
+  <text x="335" y="190" text-anchor="middle" font-size="12" fill="#64748B">2</text>
+  <text x="460" y="190" text-anchor="middle" font-size="12" fill="#64748B">3</text>
+  <text x="585" y="190" text-anchor="middle" font-size="12" fill="#64748B">4</text>
+  <text x="683" y="190" text-anchor="middle" font-size="12" fill="#64748B">5</text>
+  <text x="781" y="190" text-anchor="middle" font-size="12" fill="#64748B">6</text>
+
+  <rect x="114" y="200" width="50" height="24" rx="5" fill="#ECFDF5" stroke="#10B981"/>
+  <text x="139" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857">left</text>
+
+  <rect x="435" y="200" width="50" height="24" rx="5" fill="#F1F5F9" stroke="#64748B"/>
+  <text x="460" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">mid</text>
+
+  <rect x="756" y="200" width="50" height="24" rx="5" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="781" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="#1D4ED8">right</text>
+
+  <!-- 两侧分支规则 -->
+  <rect x="36" y="242" width="414" height="106" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+  <text x="54" y="266" font-size="13.5" font-weight="bold" fill="#047857">当 nums[mid] &gt;= nums[left]（左半边有序）</text>
+  <text x="54" y="292" font-size="12.5" fill="#065F46">• 查数值：nums[left] &lt;= target &lt; nums[mid]（左闭右开）</text>
+  <text x="54" y="314" font-size="12.5" fill="#334155">  → 命中：right = mid - 1  |  未命中：left = mid + 1</text>
+  <text x="54" y="335" font-size="11.5" fill="#64748B">注意：必须写 &gt;=，防止只剩 2 个数 mid==left 时判错边！</text>
+
+  <rect x="470" y="242" width="414" height="106" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="488" y="266" font-size="13.5" font-weight="bold" fill="#1D4ED8">else（右半边有序，必须用 else 互斥！）</text>
+  <text x="488" y="292" font-size="12.5" fill="#1E40AF">• 查数值：nums[mid] &lt; target &lt;= nums[right]（左开右闭）</text>
+  <text x="488" y="314" font-size="12.5" fill="#334155">  → 命中：left = mid + 1  |  未命中：right = mid - 1</text>
+  <text x="488" y="335" font-size="11.5" fill="#64748B">注意：不能写 left = mid / right = mid，否则剩 2 个数会死循环！</text>
+
+  <!-- 底部口诀 -->
+  <rect x="36" y="366" width="848" height="66" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="54" y="391" font-size="13" font-weight="bold" fill="#B45309">两大核心问题一句话总结：</text>
+  <text x="54" y="415" font-size="12.5" fill="#78350F">① 判哪边有序直接用 mid（防 mid-1 变成 nums[-1] 越界）；② 缩区间全部跳过 mid 写 mid+1 / mid-1（因为开头已查过 nums[mid] != target）</text>
+</svg>

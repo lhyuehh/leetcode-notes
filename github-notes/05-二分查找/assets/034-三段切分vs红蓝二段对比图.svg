@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="840" height="430" fill="#ffffff" rx="12"/>
+  <text x="420" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">两种二分思维对比：三段切分（35 题） vs 红蓝二段切分（34 题）</text>
+
+  <!-- Method 1 -->
+  <rect x="30" y="54" width="780" height="156" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="50" y="80" font-size="15" font-weight="bold" fill="#0f172a">方式一：三段切分（适合无重复元素直接找目标，如 35 题写法 A）</text>
+  <text x="50" y="102" font-size="12.5" fill="#475569">把区间分成「&lt; target」「== target（撞见就 return mid）」「&gt; target」三段；若没撞见，start 最终停在第一块 &gt; target 的位置。</text>
+
+  <rect x="50" y="118" width="230" height="46" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+  <text x="165" y="146" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b91c1c">红区：&lt; target</text>
+
+  <rect x="290" y="118" width="200" height="46" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="390" y="146" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#15803d">== target → 立即 return mid</text>
+
+  <rect x="500" y="118" width="290" height="46" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="645" y="146" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d4ed8">蓝区：&gt; target（没找到时 start 停在此处）</text>
+
+  <text x="645" y="190" text-anchor="middle" font-size="12" fill="#dc2626">局限：遇到重复元素时（如 [5,7,7,8,8,10]），撞见中间的 8 就提前返回，找不到最左/最右边界</text>
+
+  <!-- Method 2 -->
+  <rect x="30" y="228" width="780" height="182" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="50" y="254" font-size="15" font-weight="bold" fill="#0f172a">方式二：红蓝二段切分 / 拆成两个下标（统一 lower_bound 模板，如 34 题）</text>
+  <text x="50" y="276" font-size="12.5" fill="#475569">只分两段：&lt; target（红）与 &gt;= target（蓝）。撞见 == 不停，继续让 end = mid - 1 向左压缩排除，逼出最左边界！</text>
+
+  <rect x="50" y="294" width="240" height="46" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+  <text x="170" y="322" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b91c1c">红区：&lt; target（5, 7, 7）</text>
+
+  <rect x="300" y="294" width="250" height="46" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="425" y="322" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d4ed8">蓝区：&gt;= target（8, 8, 10）</text>
+
+  <rect x="560" y="294" width="230" height="46" rx="6" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="675" y="322" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">&gt;= target+1（10）</text>
+
+  <text x="300" y="366" text-anchor="start" font-size="12.5" font-weight="bold" fill="#1d4ed8">↑ 左下标 = lower_bound(target)（第一个 &gt;= target）</text>
+  <text x="560" y="390" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">← 右下标 = lower_bound(target + 1) - 1（退一格）</text>
+</svg>

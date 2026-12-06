@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" width="840" height="400">
+  <defs>
+    <marker id="u-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#d93025" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="u-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1a73e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="u-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#188038" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="840" height="400" rx="16" fill="#ffffff" stroke="#dadce0" stroke-width="1"/>
+  <text x="420" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16.5" font-weight="600" fill="#202124">84 题三大核心疑惑图解：从尾弹、谁结算、为何必须先 pop 看脚下</text>
+
+  <line x1="418" y1="54" x2="418" y2="334" stroke="#dadce0" stroke-width="1.2"/>
+
+  <!-- ================= LEFT PANEL: [2, 5, 6, 4, 3, 2, 1] ================= -->
+  <text x="210" y="72" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13.5" font-weight="600" fill="#174ea6">疑惑 1 &amp; 2：[2, 5, 6, 4, 3, 2, 1] 谁先死？结算谁？</text>
+
+  <line x1="34" y1="234" x2="386" y2="234" stroke="#3c4043" stroke-width="1.4"/>
+  <!-- 7 bars: w=36, step=46, start x=46, unit=20px -->
+  <!-- 2, 5, 6, 4, 3, 2, 1 -->
+  <rect x="46" y="194" width="36" height="40" fill="#e6f4ea" stroke="#188038" stroke-width="1.3"/>
+  <text x="64" y="187" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600" fill="#137333">2</text>
+
+  <rect x="92" y="134" width="36" height="100" fill="#d2e3fc" stroke="#1a73e8" stroke-width="1.3"/>
+  <text x="110" y="127" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600" fill="#174ea6">5</text>
+
+  <rect x="138" y="114" width="36" height="120" fill="#d2e3fc" stroke="#1a73e8" stroke-width="1.3"/>
+  <text x="156" y="107" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600" fill="#174ea6">6</text>
+
+  <rect x="184" y="154" width="36" height="80" fill="#fce8e6" stroke="#d93025" stroke-width="1.4"/>
+  <text x="202" y="147" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700" fill="#c5221f">4</text>
+
+  <rect x="230" y="174" width="36" height="60" fill="#f1f3f4" stroke="#bdc1c6" stroke-width="1"/>
+  <text x="248" y="167" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5f6368">3</text>
+
+  <rect x="276" y="194" width="36" height="40" fill="#f1f3f4" stroke="#bdc1c6" stroke-width="1"/>
+  <text x="294" y="187" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5f6368">2</text>
+
+  <rect x="322" y="214" width="36" height="20" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.4"/>
+  <text x="340" y="207" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700" fill="#b06000">1</text>
+
+  <!-- Callouts Left -->
+  <text x="292" y="108" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#c5221f">4 是“刽子手”</text>
+  <text x="292" y="123" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" fill="#3c4043">先砍尾巴 6 和 5 结算！</text>
+  <line x1="230" y1="120" x2="180" y2="124" stroke="#d93025" stroke-width="1.3" marker-end="url(#u-red)"/>
+
+  <!-- Head 2 waits for 1 -->
+  <path d="M 340 242 L 340 254 L 64 254 L 64 242" fill="none" stroke="#188038" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#u-green)"/>
+  <text x="202" y="270" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#137333">头部的 2 没被 4 挡住，真的等到 1 来了才结算 (2×6=12)</text>
+
+  <rect x="38" y="282" width="346" height="44" rx="8" fill="#f8f9fa" stroke="#e8eaed" stroke-width="1"/>
+  <text x="211" y="300" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#202124">口诀：新来的只是“刽子手”，谁被 pop 出去就结算谁</text>
+  <text x="211" y="317" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" fill="#5f6368">尾巴越高越先死 → 从栈顶 pop，绝不维护 left 从头弹</text>
+
+  <!-- ================= RIGHT PANEL: [0, 6, 5, 4, 3, 2, 1, 2, 0] ================= -->
+  <text x="630" y="72" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13.5" font-weight="600" fill="#137333">疑惑 3：[6, 5, 4, 3, 2, 1, 2] 为什么必须先 pop 看脚下？</text>
+
+  <line x1="444" y1="234" x2="814" y2="234" stroke="#3c4043" stroke-width="1.4"/>
+  <!-- 9 slots (0..8): w=32, step=38, start x=456, unit=18px -->
+  <!-- i=0: sentinel 0 -->
+  <text x="472" y="226" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#137333">0</text>
+  <text x="472" y="249" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600" fill="#137333">0</text>
+
+  <!-- i=1..5: 6,5,4,3,2 (dashed gray = already popped) -->
+  <rect x="494" y="126" width="32" height="108" fill="#f8f9fa" stroke="#bdc1c6" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="510" y="119" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#80868b">6</text>
+  <text x="510" y="249" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#80868b">1</text>
+
+  <rect x="532" y="144" width="32" height="90" fill="#f8f9fa" stroke="#bdc1c6" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="548" y="137" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#80868b">5</text>
+  <text x="548" y="249" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#80868b">2</text>
+
+  <rect x="570" y="162" width="32" height="72" fill="#f8f9fa" stroke="#bdc1c6" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="586" y="155" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#80868b">4</text>
+  <text x="586" y="249" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#80868b">3</text>
+
+  <rect x="608" y="180" width="32" height="54" fill="#f8f9fa" stroke="#bdc1c6" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="624" y="173" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#80868b">3</text>
+  <text x="624" y="249" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#80868b">4</text>
+
+  <rect x="646" y="198" width="32" height="36" fill="#f8f9fa" stroke="#bdc1c6" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="662" y="191" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#80868b">2</text>
+  <text x="662" y="249" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#80868b">5</text>
+
+  <!-- i=6: height 1 (mid) -->
+  <rect x="684" y="216" width="32" height="18" fill="#4285f4" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="700" y="209" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#174ea6">1</text>
+  <text x="700" y="249" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600" fill="#174ea6">6</text>
+
+  <!-- i=7: height 2 -->
+  <rect x="722" y="198" width="32" height="36" fill="#f8f9fa" stroke="#5f6368" stroke-width="1"/>
+  <text x="738" y="191" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#3c4043">2</text>
+  <text x="738" y="249" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#5f6368">7</text>
+
+  <!-- i=8: sentinel 0 -->
+  <text x="776" y="226" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#c5221f">0</text>
+  <text x="776" y="249" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600" fill="#c5221f">8</text>
+
+  <!-- Full green shaded width = 7 covering indices 1..7 (x=494..754, width=260, height=18) -->
+  <rect x="494" y="216" width="260" height="18" fill="#34a853" fill-opacity="0.35" stroke="#188038" stroke-width="1.5"/>
+
+  <!-- Callouts Right -->
+  <text x="610" y="106" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11.5" fill="#5f6368">左边 6,5,4,3,2 早因更高被弹走 → 1 脚下垫着索引 0！</text>
+  <text x="726" y="158" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#c5221f">错：i-mid = 8-6 = 2</text>
+  <text x="726" y="172" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5" fill="#c5221f">（漏掉左边 5 根！）</text>
+
+  <rect x="446" y="264" width="366" height="62" rx="8" fill="#e6f4ea"/>
+  <text x="629" y="284" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" fill="#202124">弹出 1 后，栈只剩 [索引 0] → 脚下新栈顶 L = 0，右边界 R = 8</text>
+  <text x="629" y="304" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#137333">对：宽度 = 8 - 0 - 1 = 7（自动吃进左边被弹走的 5 根！）</text>
+  <text x="629" y="320" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11" fill="#5f6368">同理 [2, 1, 2] 中 1 脚下是前哨兵 0，宽度 = 4 - 0 - 1 = 3</text>
+
+  <!-- Bottom unified core invariant pill -->
+  <rect x="100" y="350" width="640" height="34" rx="17" fill="#e8f0fe" stroke="#8ab4f8" stroke-width="1"/>
+  <text x="420" y="372" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="600" fill="#174ea6">单调栈核心设计思想：栈中任意 mid，左边压着的新栈顶 stack[-1] = 左限制柱子，当前 i = 右限制柱子</text>
+</svg>
