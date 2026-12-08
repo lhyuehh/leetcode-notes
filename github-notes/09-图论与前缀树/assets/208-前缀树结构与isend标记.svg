@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12.5px; fill: #475569; }
+      .node { fill: #ffffff; stroke: #3b82f6; stroke-width: 2; }
+      .node-end { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+      .node-root { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2.2; }
+      .node-txt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #1e293b; text-anchor: middle; dominant-baseline: central; }
+      .edge { stroke: #64748b; stroke-width: 2; fill: none; }
+      .edge-lbl { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; fill: #1d4ed8; }
+      .tag-end { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: #15803d; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
+      .box-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .box-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 12px; fill: #334155; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #0f172a; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="820" height="340" rx="12"/>
+
+  <!-- Title -->
+  <text class="title" x="28" y="32">208. 实现 Trie（前缀树）：边存字符，节点存 son 字典 + isend 标记</text>
+  <text class="subtitle" x="28" y="52">示例：依次插入 "apple"、"app"、"bat"，共享前缀复用路径，isend 区分“完整词”与“仅前缀”</text>
+
+  <!-- Tree Diagram (Left Panel) -->
+  <!-- Root -->
+  <circle class="node-root" cx="215" cy="94" r="22"/>
+  <text class="node-txt" x="215" y="94">root</text>
+
+  <!-- Edges from root -->
+  <line class="edge" x1="198" y1="109" x2="132" y2="145" marker-end="url(#arrow)"/>
+  <text class="edge-lbl" x="150" y="122">'a'</text>
+
+  <line class="edge" x1="232" y1="109" x2="298" y2="145" marker-end="url(#arrow)"/>
+  <text class="edge-lbl" x="274" y="122">'b'</text>
+
+  <!-- Level 1 -->
+  <circle class="node" cx="118" cy="158" r="18"/>
+  <text class="node-txt" x="118" y="158">N1</text>
+
+  <circle class="node" cx="312" cy="158" r="18"/>
+  <text class="node-txt" x="312" y="158">B1</text>
+
+  <!-- Level 2 -->
+  <line class="edge" x1="118" y1="176" x2="118" y2="203" marker-end="url(#arrow)"/>
+  <text class="edge-lbl" x="128" y="195">'p'</text>
+  <circle class="node" cx="118" cy="222" r="18"/>
+  <text class="node-txt" x="118" y="222">N2</text>
+
+  <line class="edge" x1="312" y1="176" x2="312" y2="203" marker-end="url(#arrow)"/>
+  <text class="edge-lbl" x="322" y="195">'a'</text>
+  <circle class="node" cx="312" cy="222" r="18"/>
+  <text class="node-txt" x="312" y="222">B2</text>
+
+  <!-- Level 3 -->
+  <line class="edge" x1="118" y1="240" x2="118" y2="267" marker-end="url(#arrow)"/>
+  <text class="edge-lbl" x="128" y="259">'p'</text>
+  <circle class="node-end" cx="118" cy="286" r="18"/>
+  <text class="node-txt" x="118" y="286">N3</text>
+  <text class="tag-end" x="28" y="290">isend=True</text>
+  <text class="tag-end" x="45" y="305">("app")</text>
+
+  <line class="edge" x1="312" y1="240" x2="312" y2="267" marker-end="url(#arrow)"/>
+  <text class="edge-lbl" x="322" y="259">'t'</text>
+  <circle class="node-end" cx="312" cy="286" r="18"/>
+  <text class="node-txt" x="312" y="286">B3</text>
+  <text class="tag-end" x="336" y="290">isend=True</text>
+  <text class="tag-end" x="336" y="305">("bat")</text>
+
+  <!-- Level 4 & 5 branching right from N3 -->
+  <line class="edge" x1="136" y1="286" x2="169" y2="286" marker-end="url(#arrow)"/>
+  <text class="edge-lbl" x="148" y="278">'l'</text>
+  <circle class="node" cx="188" cy="286" r="18"/>
+  <text class="node-txt" x="188" y="286">N4</text>
+
+  <line class="edge" x1="206" y1="286" x2="239" y2="286" marker-end="url(#arrow)"/>
+  <text class="edge-lbl" x="218" y="278">'e'</text>
+  <circle class="node-end" cx="258" cy="286" r="18"/>
+  <text class="node-txt" x="258" y="286">N5</text>
+  <text class="tag-end" x="224" y="320">isend=True ("apple")</text>
+
+  <!-- Right Panel: Design & Comparison Cards -->
+  <rect class="box" x="430" y="76" width="364" height="112"/>
+  <text class="box-title" x="448" y="100">为什么不能只存数字 / 扁平集合？</text>
+  <text class="box-txt" x="448" y="122">• 扁平 set：search O(L)，但 startsWith 需扫全表 O(N·L)</text>
+  <text class="box-txt" x="448" y="144">• 树形节点 Node(son={}, isend=False)：</text>
+  <text class="box-txt" x="460" y="164">son 字典把字符映射到子节点 → 天然共享前缀分叉</text>
+  <text class="box-txt" x="460" y="180">isend 标记“此处有完整词结束” → 区分词与前缀</text>
+
+  <rect class="box" x="430" y="202" width="364" height="114"/>
+  <text class="box-title" x="448" y="226">search vs startsWith 唯一区别</text>
+  <text class="code" x="448" y="250">startsWith("ap")  → 走到 N2 没断链 → True</text>
+  <text class="code" x="448" y="272">search("ap")      → 走到 N2，但 isend=False → False</text>
+  <text class="code" x="448" y="294">search("app")     → 走到 N3，且 isend=True  → True</text>
+</svg>
